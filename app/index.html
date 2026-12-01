@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NJ Transit Bus Reliability</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+</head>
+<body>
+  <div class="viz-root">
+    <header class="page-head">
+      <div>
+        <h1>How reliable is my bus?</h1>
+        <p class="sub" id="coverage">Loading NJ Transit bus arrivals…</p>
+      </div>
+    </header>
+
+    <details class="stories" id="stories" open>
+      <summary><span>Start with a question</span> <span class="sub">Three guided explorations. Each opens a view you can keep exploring from.</span></summary>
+      <div class="story-grid"></div>
+    </details>
+
+    <!-- One filter row above everything it scopes -->
+    <nav class="filters" aria-label="Filters">
+      <div class="seg" role="radiogroup" aria-label="Days" id="f-daytype">
+        <button role="radio" data-v="all" aria-checked="true">All days</button>
+        <button role="radio" data-v="0" aria-checked="false">Weekdays</button>
+        <button role="radio" data-v="1" aria-checked="false">Weekends</button>
+      </div>
+      <label class="field">
+        <span>Color by</span>
+        <select id="f-metric">
+          <option value="ontime">On-time %</option>
+          <option value="late10">% more than 10 min late</option>
+          <option value="delay">Average delay</option>
+        </select>
+      </label>
+      <label class="field grow">
+        <span>Route</span>
+        <input id="f-route" list="route-list" placeholder="All routes. Type a number or a place" autocomplete="off">
+        <datalist id="route-list"></datalist>
+      </label>
+      <div class="chips" id="chips" aria-live="polite"></div>
+      <button class="btn-ghost" id="f-reset" type="button">Reset</button>
+      <button class="btn-ghost" id="f-copy" type="button" title="Copy a link to exactly this view">Copy link</button>
+    </nav>
+
+    <section class="kpis" id="kpis" aria-label="Summary for the current selection"></section>
+    <p class="scope" id="scope"></p>
+
+    <main class="grid">
+      <section class="panel" aria-labelledby="map-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="map-title">Where</h2>
+            <p class="hint">Each dot is a stop. Click a stop to see its routes, or click a route line to select it.</p>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div id="map" role="region" aria-label="Map of stops colored by reliability"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="heat-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="heat-title">When</h2>
+            <p class="hint">Rows are routes, columns are the hour of the scheduled arrival. Drag across the hour axis to pick a time window.</p>
+          </div>
+          <div class="panel-tools">
+            <div class="seg small" role="radiogroup" aria-label="Sort routes" id="f-sort">
+              <button role="radio" data-v="worst" aria-checked="true">Worst first</button>
+              <button role="radio" data-v="number" aria-checked="false">By number</button>
+            </div>
+            <div class="seg small" role="radiogroup" aria-label="View as" id="f-view">
+              <button role="radio" data-v="heat" aria-checked="true">Heatmap</button>
+              <button role="radio" data-v="table" aria-checked="false">Table</button>
+            </div>
+          </div>
+        </div>
+        <div id="heat"></div>
+        <div id="table" class="table-wrap" hidden></div>
+      </section>
+
+      <section class="panel" aria-labelledby="prof-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="prof-title">Along the route</h2>
+            <p class="hint" id="prof-hint"></p>
+          </div>
+          <div class="panel-tools" id="prof-tools"></div>
+        </div>
+        <div id="profile"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="dist-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="dist-title">How late</h2>
+            <p class="hint">Share of arrivals in each delay band for the current selection.</p>
+          </div>
+          <div class="legend" id="dist-legend"></div>
+        </div>
+        <div id="dist"></div>
+        <details class="numbers" id="dist-numbers"><summary>Show the numbers</summary></details>
+      </section>
+
+      <section class="panel wide" aria-labelledby="dis-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="dis-title">Disruptions</h2>
+            <p class="hint">What happened day by day: reliability each hour, trips NJ Transit announced as cancelled, and delay and detour alerts. Click a cancellation or a single-route alert to select that route. Alerts are per route, so a selected stop or stretch doesn't change this panel.</p>
+          </div>
+        </div>
+        <p class="dis-summary" id="dis-summary"></p>
+        <div id="timeline"></div>
+        <div class="dis-grid">
+          <div id="cx-rank"></div>
+          <div id="cx-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="notes" id="notes"></footer>
+    <div id="tooltip" role="tooltip" hidden></div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
