@@ -1,0 +1,5 @@
+hub,period,stop_events,trip_runs,median_diff_s,median_abs_diff_s,within_60s_pct,within_120s_pct,within_300s_pct,first_stop_events,first_stop_median_mi,late5_agree_pct_first_stop
+JSQ,AM,13208.0,1736.0,-21.0,23.0,91.4,97.0,98.2,1437.0,0.32,95.6
+JSQ,PM,13753.0,1821.0,-23.0,25.0,87.2,95.0,97.5,1507.0,0.32,92.4
+PABT,AM,31152.0,4154.0,-24.0,26.0,87.4,94.7,96.6,3780.0,2.93,96.2
+PABT,PM,98959.0,13652.0,-26.0,29.0,84.0,92.6,94.4,11989.0,2.96,90.4

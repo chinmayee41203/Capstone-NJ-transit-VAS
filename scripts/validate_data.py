@@ -1,4 +1,4 @@
-"""Check app/data against the export: decode the cubes exactly as the browser will, then compare.
+"""Check web/public/data against the export: decode the cubes exactly as the browser will, then compare.
 
     .venv/Scripts/python.exe scripts/validate_data.py
 Exits non-zero if any check fails.
@@ -7,7 +7,7 @@ import gzip, json, os, sys
 import duckdb, numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DATA = os.path.join(ROOT, "app", "data")
+DATA = os.path.join(ROOT, "web", "public", "data")
 m = json.load(open(os.path.join(DATA, "manifest.json"), encoding="utf-8"))
 fails = []
 
@@ -46,19 +46,21 @@ tot = sum(c[b].astype(np.int64) for b in bins); good = sum(c[b].astype(np.int64)
 np.add.at(n_r, c["r"], tot); np.add.at(ot_r, c["r"], good)
 mine = {routes[i]["id"]: (n_r[i], 100 * ot_r[i] / n_r[i]) for i in range(len(routes))}
 
-os.chdir(os.path.join(ROOT, m["export"]))
-con = duckdb.connect(); con.execute(open("views.sql", encoding="utf-8").read())
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from exports import connect as connect_exports  # noqa: E402
+con = connect_exports([os.path.join(ROOT, e) for e in m["exports"]])
 ref = con.sql("SELECT route_id, n_arrivals, on_time_pct FROM route_reliability").df()
 worst = max(abs(mine[r.route_id][1] - r.on_time_pct) for r in ref.itertuples())
 same_n = all(mine[r.route_id][0] == r.n_arrivals for r in ref.itertuples())
 check("per-route arrival counts match route_reliability", same_n and len(ref) == len(routes))
 check("per-route on-time % match (within rounding)", worst <= 0.05, f"max diff {worst:.3f} pts")
 
-# Hour profile vs the README table (hour 17 and 6 spot checks).
-for hour, exp in [(6, 68.4), (17, 41.0)]:
+# Hour profile: cube vs the export itself (6 AM and 5 PM spot checks; works for any export).
+for hour in (6, 17):
     sel = c["hour"] == hour
     p = 100 * good[sel].sum() / tot[sel].sum()
-    check(f"hour {hour:02d} on-time % vs README", abs(p - exp) < 0.06, f"{p:.1f} vs {exp}")
+    exp = con.sql(f"SELECT 100 * avg(on_time::int) FROM arrivals WHERE hour_local = {hour}").fetchall()[0][0]
+    check(f"hour {hour:02d} on-time % vs export", abs(p - exp) < 0.01, f"{p:.2f} vs {exp:.2f}")
 
 # Stop / route indexes in range, route_stops consistent.
 stops = json.load(open(os.path.join(DATA, "stops.json"), encoding="utf-8"))

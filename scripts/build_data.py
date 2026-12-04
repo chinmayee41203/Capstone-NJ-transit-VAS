@@ -1,19 +1,20 @@
 """Build the browser data for the NJT bus Visual Analytics System.
 
-Reads one export folder (njt_bus_<from>_<to>/) and writes small, pre-aggregated files to app/data/.
-Re-run it whenever a newer export arrives; by default it picks the newest export folder.
+Reads one export folder (njt_bus_<from>_<to>/) and writes small, pre-aggregated files to web/public/data/.
+Re-run it whenever a newer export arrives; by default it combines every export folder it finds
+(consecutive time windows, see scripts/exports.py).
 
     .venv/Scripts/python.exe scripts/build_data.py [--export PATH] [--out PATH]
 
-Outputs (see app/data/README.md for the full contract):
+Outputs (definitions in the docstrings below):
     manifest.json        coverage, definitions, cube schemas, headline numbers
     routes.json          route dimension (index -> id, names, volume)
     stops.json           stop dimension (index -> id, name, lat, lon), columnar
     route_stops.json     stop order along each route+direction (for the delay profile)
     route_lines.geojson  simplified route geometry (one shape per route+direction)
     alerts.json          service alerts as events; cancellations parsed to a departure time
-    cube_stop.bin.gz     route x dir x stop x hour x daytype -> delay-bin counts  (map, profile, heatmap, histogram)
-    cube_time.bin.gz     route x dir x calendar date x hour  -> delay-bin counts  (disruptions timeline)
+    cube_stop.gz.bin     route x dir x stop x hour x daytype -> delay-bin counts  (map, profile, heatmap, histogram)
+    cube_time.gz.bin     route x dir x calendar date x hour  -> delay-bin counts  (disruptions timeline)
 """
 from __future__ import annotations
 
@@ -31,6 +32,9 @@ import duckdb
 import numpy as np
 import pandas as pd
 from shapely.geometry import LineString
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from exports import connect as connect_exports, find_exports  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TZ = "America/New_York"
@@ -201,18 +205,18 @@ def parse_alerts(con, route_index: dict[str, int]) -> tuple[list[dict], dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--export", default=None, help="export folder (default: newest njt_bus_* folder)")
-    ap.add_argument("--out", default=os.path.join(ROOT, "app", "data"))
+    ap.add_argument("--export", action="append", default=None,
+                    help="export folder; repeat for several (default: every export folder, combined)")
+    ap.add_argument("--out", default=os.path.join(ROOT, "web", "public", "data"))
     ap.add_argument("--simplify-deg", type=float, default=0.0001, help="route line tolerance (~10 m)")
     args = ap.parse_args()
-    export = os.path.abspath(args.export or newest_export())
+    exports = [os.path.abspath(e) for e in args.export] if args.export else find_exports(ROOT)
+    export = exports[-1]
     os.makedirs(args.out, exist_ok=True)
     t0 = time.time()
-    print(f"export: {export}\nout:    {args.out}")
+    print("exports:\n  " + "\n  ".join(exports) + f"\nout:    {args.out}")
 
-    os.chdir(export)
-    con = duckdb.connect()
-    con.execute(open("views.sql", encoding="utf-8").read())
+    con = connect_exports(exports)
 
     # Base table: observed arrivals, coded.
     con.execute(f"""
@@ -249,13 +253,13 @@ def main():
                count(*) AS n, count(DISTINCT hour) AS hours
         FROM a GROUP BY ALL ORDER BY 1""").df()
     dates["idx"] = np.arange(len(dates))
-    # A day is partial if it has few hours, or far fewer arrivals than the biggest day of its own kind
-    # (weekdays vs weekends; Sunday service is naturally smaller than Saturday, so 0.6 is loose).
-    dates["partial"] = False
-    for wk in (True, False):
-        m = dates.weekend == wk
-        if m.any():
-            dates.loc[m, "partial"] = (dates.loc[m, "hours"] < 20) | (dates.loc[m, "n"] < 0.6 * dates.loc[m, "n"].max())
+    # A day is partial when collection didn't cover all of it: the service day before collection
+    # started (its after-midnight tail only), and the last day if collection stopped before midnight.
+    # Low-service days (Sundays, holidays) are NOT partial: fewer buses ran, but every hour was recorded.
+    c0, c1 = con.sql(f"""SELECT min(timezone('{TZ}', fetch_ts)), max(timezone('{TZ}', fetch_ts))
+                         FROM snapshots WHERE feed = 'trip_updates'""").fetchall()[0]
+    sd = pd.to_datetime(dates.service_date).dt.date
+    dates["partial"] = (sd < c0.date()) | ((sd >= c1.date()) & (c1.hour < 23)) | (dates["hours"] < 12)
 
     con.register("routes_dim", routes[["route_id", "idx"]].rename(columns={"idx": "r"}))
     con.register("stops_dim", stops[["stop_id", "idx"]].rename(columns={"idx": "s"}))
@@ -277,7 +281,7 @@ def main():
         GROUP BY ALL ORDER BY r, dir, s, daytype, hour""").df()
     schema_stop = write_cube(cube_stop, {"r": "auto", "dir": "uint8", "s": "auto", "hour": "uint8",
                                          "daytype": "uint8", **bin_cols, "sum_delay_s": "int32"},
-                             os.path.join(args.out, "cube_stop.bin.gz"))
+                             os.path.join(args.out, "cube_stop.gz.bin"))
     print(f"cube_stop: {len(cube_stop):,} rows, {schema_stop['bytes_gz']/1e6:.1f} MB gz")
 
     # ---- cube_time: route x dir x date x hour
@@ -287,7 +291,7 @@ def main():
         GROUP BY ALL ORDER BY r, dir, t, hour""").df()
     schema_time = write_cube(cube_time, {"r": "auto", "dir": "uint8", "t": "uint8", "hour": "uint8",
                                          **bin_cols, "sum_delay_s": "int32", "trips": "auto"},
-                             os.path.join(args.out, "cube_time.bin.gz"))
+                             os.path.join(args.out, "cube_time.gz.bin"))
     print(f"cube_time: {len(cube_time):,} rows, {schema_time['bytes_gz']/1e6:.2f} MB gz")
 
     # ---- stop order along each route + direction (branches share one axis: median distance)
@@ -331,7 +335,8 @@ def main():
                            FROM snapshots WHERE feed='trip_updates'""").df().iloc[0]
 
     manifest = {
-        "export": os.path.basename(export),
+        "export": " + ".join(os.path.basename(e) for e in exports),
+        "exports": [os.path.relpath(e, ROOT).replace("\\", "/") for e in exports],
         "built_at": dt.datetime.now().isoformat(timespec="seconds"),
         "collection_local": [str(coverage.a)[:16], str(coverage.b)[:16]],
         "timezone": TZ,
@@ -357,11 +362,11 @@ def main():
         "alerts_parse": alert_stats,
         "cubes": {"stop": schema_stop, "time": schema_time},
         "files": ["routes.json", "stops.json", "route_stops.json", "route_lines.geojson", "alerts.json",
-                  "cube_stop.bin.gz", "cube_time.bin.gz"],
+                  "cube_stop.gz.bin", "cube_time.gz.bin"],
     }
     write_json(manifest, os.path.join(args.out, "manifest.json"))
     total = sum(os.path.getsize(os.path.join(args.out, f)) for f in manifest["files"] + ["manifest.json"])
-    print(f"done in {time.time() - t0:.0f}s, app/data total {total/1e6:.1f} MB")
+    print(f"done in {time.time() - t0:.0f}s, web/public/data total {total/1e6:.1f} MB")
 
 
 if __name__ == "__main__":

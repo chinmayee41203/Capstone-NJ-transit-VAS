@@ -1,0 +1,136 @@
+/* Chart tokens and D3 element styles (page layout now comes from Tailwind + shadcn/ui).
+   Sequential classes were validated with the dataviz palette checker (--ordinal) in both modes. */
+.viz-root {
+  --page: #f9f9f7;
+  --surface-1: #fcfcfb;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --hover-wash: rgba(11, 11, 11, 0.05);
+  --accent: #2a78d6;
+  --route-base: #a9a79f;
+  --route-sel: #0b0b0b;
+  /* good -> bad (light -> dark) */
+  --seq-0: #86b6ef; --seq-1: #5598e7; --seq-2: #2a78d6; --seq-3: #1c5cab; --seq-4: #104281;
+  --nodata: #a9a79f;
+  --cancel: #eb6834;
+}
+.dark .viz-root, .dark.viz-root {
+  --page: #0d0d0d; --surface-1: #1a1a19;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10);
+  --hover-wash: rgba(255, 255, 255, 0.06); --accent: #3987e5;
+  --route-base: #5d5c57; --route-sel: #f0efec;
+  /* good -> bad (dark -> light: worse stands out against the dark surface) */
+  --seq-0: #184f95; --seq-1: #256abf; --seq-2: #3987e5; --seq-3: #6da7ec; --seq-4: #b7d3f6;
+  --nodata: #898781;
+  --cancel: #d95926;
+}
+
+/* Map */
+#map { height: 600px; border-radius: 10px; overflow: hidden; background: var(--page); }
+.maplibregl-ctrl-attrib { font-size: 10px; }
+
+/* Heatmap */
+#heat { position: relative; display: flex; flex-direction: column; height: 600px; }
+.heat-axis { flex: 0 0 auto; }
+.heat-body { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; }
+.heat-axis text, .heat-body text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.heat-axis .tick line, .heat-axis .domain { stroke: var(--axis); }
+.heat-axis .brush .selection { fill: var(--accent); fill-opacity: 0.12; stroke: var(--accent); stroke-width: 1; }
+.heat-axis .brush .overlay { cursor: crosshair; }
+.heat-body .rowlabel { cursor: pointer; }
+.heat-body .rowlabel:hover text { fill: var(--text-primary); }
+.heat-body .row.sel .rowlabel text { fill: var(--text-primary); font-weight: 700; }
+.heat-body .row.sel .rowbg, .heat-body .row.hover .rowbg { fill: var(--hover-wash); }
+.heat-body rect.cell { cursor: pointer; }
+.heat-body rect.cell:hover { stroke: var(--text-primary); stroke-width: 1.5; }
+.heat-empty { color: var(--text-secondary); padding: 24px 4px; font-size: 13px; }
+
+/* Shared tooltip (filled by the D3 views) */
+#tooltip {
+  position: fixed; z-index: 60; pointer-events: none; max-width: 300px;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14); border-radius: 10px; padding: 8px 10px; font-size: 12.5px;
+}
+#tooltip .t-title { color: var(--text-secondary); margin-bottom: 4px; }
+#tooltip .t-value { font-size: 16px; font-weight: 650; }
+#tooltip .t-row { display: flex; justify-content: space-between; gap: 14px; color: var(--text-secondary); }
+#tooltip .t-row b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Profile + distribution */
+#profile, #dist { position: relative; min-height: 300px; }
+#profile svg, #dist svg { display: block; overflow: visible; }
+#profile text, #dist text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+#profile .axis .domain, #dist .axis .domain, #profile .axis .tick line, #dist .axis .tick line { stroke: var(--axis); }
+#profile .grid line, #dist .grid line { stroke: var(--grid); }
+#profile .grid .domain, #dist .grid .domain { display: none; }
+#profile .band rect { fill: var(--hover-wash); }
+#profile .band text, #dist .annot text { fill: var(--text-muted); }
+#profile .zero { stroke: var(--axis); }
+#profile .p90 { fill: var(--accent); fill-opacity: 0.13; }
+#profile .med { fill: none; stroke: var(--text-secondary); stroke-width: 2; stroke-linejoin: round; }
+#profile .dot { stroke: var(--surface-1); stroke-width: 2; }
+#profile .hit { fill: transparent; cursor: pointer; }
+#profile .ring { fill: none; stroke: var(--route-sel); stroke-width: 2; pointer-events: none; }
+#profile .hover-ring { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; pointer-events: none; }
+#profile .brush .selection { fill: var(--accent); fill-opacity: 0.10; stroke: var(--accent); }
+#profile .ends text { fill: var(--text-muted); }
+#profile .empty, #dist .empty { color: var(--text-secondary); padding: 24px 4px; font-size: 13px; }
+#dist .bar { fill: var(--accent); }
+#dist .bar-hit { fill: transparent; }
+#dist g.b:hover .bar { fill-opacity: 0.8; }
+#dist .cmp { stroke: var(--text-primary); stroke-width: 2; stroke-linecap: round; }
+#dist .ontime-bg { fill: var(--hover-wash); }
+#dist .annot line { stroke: var(--text-muted); }
+#dist .annot .val { fill: var(--text-primary); font-weight: 600; font-size: 12px; }
+
+/* Legends drawn by the D3 views */
+.viz-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--text-secondary); }
+.viz-legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.viz-legend .key i.rect { width: 12px; height: 10px; border-radius: 2px; background: var(--accent); display: inline-block; }
+.viz-legend .key i.line { width: 14px; height: 2px; background: var(--text-primary); display: inline-block; border-radius: 1px; }
+
+/* Plain tables produced by the D3 views (distribution numbers, cancelled trips) */
+.viz-table table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.viz-table th, .viz-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); }
+.viz-table th { color: var(--text-secondary); font-weight: 600; position: sticky; top: 0; background: var(--surface-1); }
+.viz-table td.num, .viz-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.viz-table tr.sel td { background: var(--hover-wash); font-weight: 600; }
+.viz-table tbody tr { cursor: pointer; }
+.viz-table tbody tr:hover td { background: var(--hover-wash); }
+.numbers summary { cursor: pointer; font-size: 12.5px; color: var(--text-secondary); }
+.numbers table { margin-top: 6px; }
+
+/* Disruptions */
+#timeline { position: relative; min-height: 120px; }
+#timeline svg { display: block; }
+#timeline text { fill: var(--text-secondary); font-size: 11px; }
+#timeline .daylab { fill: var(--text-primary); font-weight: 600; font-size: 11.5px; }
+#timeline .rowlab { fill: var(--text-primary); font-size: 12px; font-weight: 600; }
+#timeline .rowsub { fill: var(--text-muted); font-size: 11px; }
+#timeline .daysep { stroke: var(--grid); }
+#timeline .hourtick { stroke: var(--axis); }
+#timeline .weekend { fill: var(--hover-wash); }
+#timeline .cell:hover { stroke: var(--text-primary); stroke-width: 1.5; }
+#timeline .cancel { fill: var(--cancel); stroke: var(--surface-1); stroke-width: 1.5; pointer-events: none; }
+#timeline .span { fill: var(--text-secondary); fill-opacity: 0.55; pointer-events: none; }
+#timeline .hit { fill: transparent; cursor: pointer; }
+#timeline .dim rect { fill: var(--surface-1); fill-opacity: 0.72; pointer-events: none; }
+#timeline .dim rect.future { fill: var(--surface-1); fill-opacity: 1; }
+.dis-panel h3 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
+.dis-panel .muted { color: var(--text-secondary); margin: 0; font-size: 13px; }
+.rankrow { display: grid; grid-template-columns: 44px 1fr 30px; align-items: center; gap: 8px; width: 100%;
+  font: inherit; font-size: 12.5px; color: var(--text-primary); background: none; border: 0; padding: 3px 4px; border-radius: 6px; cursor: pointer; text-align: left; }
+.rankrow:hover, .rankrow.sel { background: var(--hover-wash); }
+.rankrow.sel .rk-label { font-weight: 700; }
+.rk-track { display: block; height: 10px; }
+.rk-track i { display: block; height: 100%; background: var(--cancel); border-radius: 0 3px 3px 0; min-width: 2px; }
+.rk-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.cx-scroll { max-height: 280px; overflow: auto; }
+
+/* Sequential swatches for React-rendered legends */
+.swatch { display: block; width: 44px; height: 10px; border-radius: 2px; }

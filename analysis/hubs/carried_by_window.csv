@@ -1,0 +1,51 @@
+hub,period,time_window,late_trips,carried_pct,terminal_seen_pct,first_stop_median_mi
+Hoboken,AM,1 before (Nov 6-18),389,41.6,0.0,0.27
+Hoboken,AM,2 change day (Nov 19),42,47.6,0.0,0.27
+Hoboken,AM,"3 after, pre-holiday (Nov 20-25)",140,41.4,99.7,0.0
+Hoboken,AM,4 Thanksgiving + weekend (Nov 26-29),23,4.3,100.0,0.0
+Hoboken,AM,5 Mon Nov 30 (to 9 PM),36,33.3,100.0,0.0
+Hoboken,PM,1 before (Nov 6-18),526,39.5,0.0,0.27
+Hoboken,PM,2 change day (Nov 19),41,31.7,0.0,0.23
+Hoboken,PM,"3 after, pre-holiday (Nov 20-25)",224,42.4,98.6,0.0
+Hoboken,PM,4 Thanksgiving + weekend (Nov 26-29),55,45.5,99.3,0.0
+Hoboken,PM,5 Mon Nov 30 (to 9 PM),21,28.6,97.0,0.0
+Journal Square,AM,1 before (Nov 6-18),443,28.2,7.4,0.33
+Journal Square,AM,2 change day (Nov 19),50,22.0,6.3,0.33
+Journal Square,AM,"3 after, pre-holiday (Nov 20-25)",202,20.8,99.6,0.0
+Journal Square,AM,4 Thanksgiving + weekend (Nov 26-29),29,24.1,99.4,0.0
+Journal Square,AM,5 Mon Nov 30 (to 9 PM),53,26.4,99.0,0.0
+Journal Square,PM,1 before (Nov 6-18),549,50.1,0.0,0.33
+Journal Square,PM,2 change day (Nov 19),58,48.3,0.0,0.33
+Journal Square,PM,"3 after, pre-holiday (Nov 20-25)",253,48.6,98.8,0.0
+Journal Square,PM,4 Thanksgiving + weekend (Nov 26-29),68,35.3,98.6,0.0
+Journal Square,PM,5 Mon Nov 30 (to 9 PM),32,50.0,96.8,0.0
+Newark Penn,AM,1 before (Nov 6-18),747,22.8,0.0,0.29
+Newark Penn,AM,2 change day (Nov 19),108,24.1,0.0,0.29
+Newark Penn,AM,"3 after, pre-holiday (Nov 20-25)",374,15.8,98.8,0.0
+Newark Penn,AM,4 Thanksgiving + weekend (Nov 26-29),68,11.8,100.0,0.0
+Newark Penn,AM,5 Mon Nov 30 (to 9 PM),104,15.4,98.9,0.0
+Newark Penn,PM,1 before (Nov 6-18),948,41.6,0.0,0.29
+Newark Penn,PM,2 change day (Nov 19),118,44.1,0.0,0.29
+Newark Penn,PM,"3 after, pre-holiday (Nov 20-25)",462,40.7,99.2,0.0
+Newark Penn,PM,4 Thanksgiving + weekend (Nov 26-29),141,27.7,99.5,0.0
+Newark Penn,PM,5 Mon Nov 30 (to 9 PM),97,19.6,98.2,0.0
+Port Authority,AM,1 before (Nov 6-18),1125,31.1,0.0,3.02
+Port Authority,AM,2 change day (Nov 19),134,18.7,0.0,3.02
+Port Authority,AM,"3 after, pre-holiday (Nov 20-25)",625,25.4,99.6,0.0
+Port Authority,AM,4 Thanksgiving + weekend (Nov 26-29),102,18.6,99.1,0.0
+Port Authority,AM,5 Mon Nov 30 (to 9 PM),145,26.9,100.0,0.0
+Port Authority,PM,1 before (Nov 6-18),5225,70.7,0.0,8.0
+Port Authority,PM,2 change day (Nov 19),671,75.6,0.0,8.83
+Port Authority,PM,"3 after, pre-holiday (Nov 20-25)",2902,51.3,98.8,0.0
+Port Authority,PM,4 Thanksgiving + weekend (Nov 26-29),507,60.2,98.4,0.0
+Port Authority,PM,5 Mon Nov 30 (to 9 PM),539,36.4,98.4,0.0
+Secaucus,AM,1 before (Nov 6-18),27,51.9,26.0,0.44
+Secaucus,AM,2 change day (Nov 19),4,50.0,60.0,0.0
+Secaucus,AM,"3 after, pre-holiday (Nov 20-25)",12,25.0,100.0,0.0
+Secaucus,AM,4 Thanksgiving + weekend (Nov 26-29),5,20.0,100.0,0.0
+Secaucus,AM,5 Mon Nov 30 (to 9 PM),5,80.0,91.7,0.0
+Secaucus,PM,1 before (Nov 6-18),167,40.1,12.9,0.38
+Secaucus,PM,2 change day (Nov 19),22,45.5,40.0,0.38
+Secaucus,PM,"3 after, pre-holiday (Nov 20-25)",82,37.8,100.0,0.0
+Secaucus,PM,4 Thanksgiving + weekend (Nov 26-29),19,21.1,100.0,0.0
+Secaucus,PM,5 Mon Nov 30 (to 9 PM),15,40.0,100.0,0.0

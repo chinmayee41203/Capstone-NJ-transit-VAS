@@ -1,0 +1,114 @@
+{
+  "title": "NJ Transit bus fares and fare zones for the personal-use routes",
+  "effective": "2026-07-01",
+  "checked": "2026-12-02",
+  "notes": [
+    "Fares are by number of zones travelled; each zone boundary crossed adds a zone.",
+    "Interstate fares apply to trips to or from New York; transfers are not available to/from New York.",
+    "Tickets or passes are required before boarding at Port Authority Bus Terminal.",
+    "A one-zone transfer costs $0.85 (children/seniors $0.40)."
+  ],
+  "sources": {
+    "effective_date": "https://www.njtransit.com/adjustedfares",
+    "fare_guide": "https://www.njtransit.com/bus-fare-charts",
+    "intrastate_chart": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Northern%20Intrastate.pdf",
+    "interstate_chart": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Northern%20Interstate.pdf",
+    "route_timetable": "https://content.njtransit.com/pdf/schedules/bus/{route}"
+  },
+  "fare_tables": {
+    "intrastate": {
+      "label": "Northern Intrastate (within New Jersey)",
+      "zones": [
+        {"zones": 1, "adult": 1.90, "reduced": 0.85, "monthly": 71.00},
+        {"zones": 2, "adult": 3.00, "reduced": 1.25, "monthly": 93.00},
+        {"zones": 3, "adult": 3.80, "reduced": 1.60, "monthly": 112.00},
+        {"zones": 4, "adult": 4.55, "reduced": 2.10, "monthly": 121.00},
+        {"zones": 5, "adult": 4.95, "reduced": 2.20, "monthly": 132.00},
+        {"zones": 6, "adult": 5.80, "reduced": 2.55, "monthly": 150.00}
+      ]
+    },
+    "interstate": {
+      "label": "Northern Interstate (to/from New York)",
+      "zones": [
+        {"zones": 1, "adult": 2.20, "reduced": 0.95, "monthly": null},
+        {"zones": 2, "adult": 4.20, "reduced": 1.85, "monthly": 129.00},
+        {"zones": 3, "adult": 5.45, "reduced": 2.45, "monthly": 180.00},
+        {"zones": 4, "adult": 7.30, "reduced": 3.20, "monthly": 202.00},
+        {"zones": 5, "adult": 8.45, "reduced": 3.85, "monthly": 241.00},
+        {"zones": 6, "adult": 9.70, "reduced": 4.55, "monthly": 286.00}
+      ]
+    }
+  },
+  "routes": [
+    {
+      "route": "2", "name": "Jersey City - Journal Square - Secaucus", "timetable_issued": "2026-07-01", "table": "intrastate",
+      "zones": [
+        {"zone": 1, "area": "Jersey City", "stops": ["Journal Square Transportation Center", "JFK Blvd at Carlton Ave", "NJ International & Bulk Mail Center"]},
+        {"zone": 2, "area": "Secaucus", "stops": ["County Ave at County Rd", "Secaucus Rd at County Ave", "Paterson Plank Rd at Town Hall/Roosevelt Ave", "Meadowlands Pkwy at Cove Ct", "Enterprise Ave", "Meadowlands Pkwy at Seaview Dr", "Secaucus Junction Bus Plaza"]}
+      ],
+      "boundaries": ["Jersey City / Secaucus border (Secaucus Junction sits on the line)"],
+      "end_to_end_zones": 2
+    },
+    {
+      "route": "85", "name": "American Dream - Mill Creek - Hoboken", "timetable_issued": "2026-07-01", "table": "intrastate",
+      "zones": [
+        {"zone": 1, "area": "Hoboken / Jersey City", "stops": ["Hoboken Terminal", "Congress St at Palisade Ave (Congress St Station)"]},
+        {"zone": 2, "area": "Union City / North Bergen / Secaucus", "stops": ["Union City 32nd St at Bergenline Ave", "Harmon Meadow (Plaza Dr at Harmon Meadow Blvd)", "Mill Creek (Lighting Way / Mill Creek Dr)"]},
+        {"zone": 3, "area": "East Rutherford", "stops": ["American Dream"]}
+      ],
+      "boundaries": ["Paterson Plank Rd at Summit Ave", "Rt 3 at Hackensack River"],
+      "end_to_end_zones": 3
+    },
+    {
+      "route": "87", "name": "Jersey City - Hoboken", "timetable_issued": "2026-09-05", "table": "intrastate",
+      "zones": [
+        {"zone": 1, "area": "Jersey City / Hoboken", "stops": ["Old Bergen Rd at Gates Ave", "Monticello Ave at Communipaw Ave", "Journal Square Transportation Center", "Palisade Ave at Franklin St", "Hoboken Terminal"]}
+      ],
+      "boundaries": [],
+      "end_to_end_zones": 1,
+      "caveat": "The map shows no fare boundary on the main route. The timetable's fare box also lists a 2-zone fare; it most likely applies to the early-morning Owl trips to Secaucus (County Ave at UPS Drive), but the timetable does not say so explicitly."
+    },
+    {
+      "route": "88", "name": "North Bergen - Jersey City - Journal Square", "timetable_issued": "2026-07-01", "table": "intrastate",
+      "variants": {"88C": "trips via Central Ave (marked C in the timetable)"},
+      "zones": [
+        {"zone": 1, "area": "Jersey City / Union City (south)", "stops": ["Journal Square Transportation Center", "Central Ave at Manhattan Ave (88C trips only)", "JFK Blvd at 8th St"]},
+        {"zone": 2, "area": "Union City / North Bergen (north)", "stops": ["JFK Blvd at 32nd St", "Bergenline Ave at 48th/49th St", "Bergenline Ave at JFK Blvd (Nungessers)"]}
+      ],
+      "boundaries": ["JFK Blvd and 8th St"],
+      "end_to_end_zones": 2
+    },
+    {
+      "route": "119", "name": "Bayonne - Jersey City - New York", "timetable_issued": "2026-09-05", "table": "intrastate+interstate",
+      "zones": [
+        {"zone": 1, "area": "Bayonne", "stops": ["JFK Blvd at 2nd St", "JFK Blvd at 27th St"]},
+        {"zone": 2, "area": "Jersey City", "stops": ["JFK Blvd at Pamrapo Ave", "JFK Blvd at McAdoo Ave", "JFK Blvd at Communipaw Ave", "Journal Square Transportation Center", "Sip Ave at Tonnelle Ave", "Central Ave at Manhattan Ave", "Congress St at Palisade Ave"]},
+        {"zone": 3, "area": "Hoboken / Weehawken", "stops": ["Willow Ave at 15th St"]},
+        {"zone": 4, "area": "New York", "stops": ["Port Authority Bus Terminal"]}
+      ],
+      "boundaries": ["JFK Blvd at 63rd St", "Congress St and Paterson Plank Rd", "NJ/NY state line"],
+      "end_to_end_zones": 4,
+      "example_fares": [
+        {"trip": "Bayonne - Port Authority", "zones": 4, "table": "interstate"},
+        {"trip": "Journal Square - Port Authority", "zones": 3, "table": "interstate"},
+        {"trip": "Hoboken (Willow Ave) - Port Authority", "zones": 2, "table": "interstate"},
+        {"trip": "Bayonne - Journal Square", "zones": 2, "table": "intrastate"}
+      ]
+    },
+    {
+      "route": "126", "name": "Hoboken - New York", "timetable_issued": "2026-09-05", "table": "intrastate+interstate",
+      "zones": [
+        {"zone": 1, "area": "Jersey City", "stops": ["Hamilton Park"]},
+        {"zone": 2, "area": "Hoboken / Weehawken", "stops": ["Hoboken Terminal", "Clinton St at 1st St", "Clinton St at 5th St", "Willow Ave at 2nd St", "Willow Ave at 11th St", "Washington St at 10th St", "Willow Ave at 19th St (Weehawken)"]},
+        {"zone": 3, "area": "New York", "stops": ["Port Authority Bus Terminal"]}
+      ],
+      "boundaries": ["Grove St & Observer Hwy (Jersey City / Hoboken)", "NJ/NY line"],
+      "end_to_end_zones": 3,
+      "example_fares": [
+        {"trip": "Hoboken - Port Authority", "zones": 2, "table": "interstate"},
+        {"trip": "Hamilton Park - Port Authority", "zones": 3, "table": "interstate"},
+        {"trip": "Hamilton Park - Hoboken", "zones": 2, "table": "intrastate"}
+      ]
+    }
+  ]
+}
