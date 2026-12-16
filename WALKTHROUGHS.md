@@ -4,7 +4,7 @@ Four explorations through the NJ Transit Bus Visual Analysis System. Each one sh
 
 - **Data:** NJ Transit's real-time bus feed, Nov 5 – Dec 13, 2026 (three collector exports): 22.39 M observed arrivals, 258 routes, 37 full days.
 - **On time** means 1 minute early to 5 minutes late. **Buffer** is the delay 9 in 10 arrivals beat.
-- **Links** open the exact view while the app runs locally (`cd web && npm run dev`). Once it is hosted, swap `http://localhost:5173/` for the hosted address.
+- **Links** open the exact view in the live app at https://nj-transit-vas-capstone.vercel.app/. To use a local copy instead (`cd web && npm run dev`), swap the address for `http://localhost:5173/`.
 - Walkthroughs 1–3 are also on the All routes page under **Start with a question**. There the numbers are computed live, so they update when the data is rebuilt.
 
 ---
@@ -26,7 +26,7 @@ The worst busy route from 5 to 8 PM is **822** (Plainfield – North Plainfield)
 3. **When:** with "Worst first", the top rows are now the worst evening routes. The ranking is computed inside the brushed window, not over the whole day.
 4. **Click route 822.** The map zooms to its loop, and "When" shows its row going from green in the morning to dark by mid-afternoon.
 
-[Open this view](http://localhost:5173/#/routes?days=weekday&hours=17-19&route=822)
+[Open this view](https://nj-transit-vas-capstone.vercel.app/#/routes?days=weekday&hours=17-19&route=822)
 
 **Why linking matters:** an all-day chart ranks routes by their average. The evening collapse of route 822 (57% → 3%) only appears when the time brush re-ranks the heatmap.
 
@@ -47,7 +47,7 @@ The worst busy route from 5 to 8 PM is **822** (Plainfield – North Plainfield)
 3. **Along the route:** drag across the climbing part. That sets a **stretch**: the KPIs and histogram narrow to those stops, stops outside it fade on the map, and the heatmap switches to every route serving those stops.
 4. **When:** drag 3 PM to 7 PM. Now the KPIs describe that stretch at that time of day.
 
-[Open this view](http://localhost:5173/#/routes?route=156&dir=1&stretch=6.6-12.2&hours=15-18&days=weekday)
+[Open this view](https://nj-transit-vas-capstone.vercel.app/#/routes?route=156&dir=1&stretch=6.6-12.2&hours=15-18&days=weekday)
 
 **Why linking matters:** the profile shows where delay is added, the stretch brush turns that into numbers, and the heatmap answers a question the profile can't: is this one route's problem, or a shared corridor?
 
@@ -67,7 +67,7 @@ The worst busy route from 5 to 8 PM is **822** (Plainfield – North Plainfield)
 2. **When:** drag 3 PM to 8 PM. The ranking and the cancelled-trip list follow, and the timeline dims the other hours.
 3. **Most cancelled trips:** click route 830. Every view switches to it: the map shows where it runs, the KPIs show how reliable it is when it does run, and the list shows which departures were dropped.
 
-[Open this view](http://localhost:5173/#/routes?days=weekday)
+[Open this view](https://nj-transit-vas-capstone.vercel.app/#/routes?days=weekday)
 
 **Why linking matters:** the timeline shows when cancellations happen, the ranking shows where, and selecting a route connects them to how that route performs on the trips that do run.
 
@@ -87,7 +87,7 @@ The worst busy route from 5 to 8 PM is **822** (Plainfield – North Plainfield)
 2. **Toggle Evening / Morning rush.** The table adds the weekday and weekend split, and "Week by week" shows the terminal stop appearing in the feed from Nov 20.
 3. **Hubs → Plan my trip:** pick Port Authority, Leaving from, Weekdays, 5 PM. The decision cards turn the same data into when to be at the gate and how late the bus usually leaves. Switch to Weekends to see the carried share rise.
 
-[Open the Hubs page](http://localhost:5173/#/hubs)
+[Open the Hubs page](https://nj-transit-vas-capstone.vercel.app/#/hubs)
 
 **Why linking matters:** the before/after chart shows the measurement problem, the week-by-week table shows when it was fixed, and Plan my trip turns the corrected numbers into a decision for one hub, direction, day and hour.
 

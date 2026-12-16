@@ -2,6 +2,8 @@
 
 A web app for exploring how reliable NJ Transit buses are, built for the FA550 capstone (Visual Analytics System track) on data I collected from NJ Transit's live bus feed.
 
+**Live app:** https://nj-transit-vas-capstone.vercel.app/ (no install needed; works on a phone or a laptop).
+
 **Question:** at NJ Transit's big bus hubs, is lateness carried out of the terminal, or built up on the road? See [mayekarchinmayee_proposal.md](mayekarchinmayee_proposal.md).
 **Reader:** the rush-hour commuter, who needs to decide when to be at the stop and how much buffer to leave.
 
