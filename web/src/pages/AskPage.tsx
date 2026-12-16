@@ -172,7 +172,7 @@ export default function AskPage() {
     }))
   }, [ctx, turns])
 
-  // A question from the header search box arrives as ?q=
+  // A question can arrive in the link as ?q=
   useEffect(() => {
     const q = params.get('q')
     if (q) { ask(q); setParams({}, { replace: true }) }

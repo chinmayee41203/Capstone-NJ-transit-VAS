@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
 import { StoryCards, type Story } from '@/components/routes/StoryCards'
+import { MyRoutesMap } from '@/components/personal/MyRoutesMap'
 import { buildPersonalQuestions, scrollToTarget } from '@/lib/questions'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -82,6 +83,8 @@ export default function PersonalPage() {
       </div>
 
       <StoryCards stories={questions} onShow={showQuestion} hint="Questions about the buses I ride. “Show me” opens the route and the card with the answer." />
+
+      <MyRoutesMap routeKey={r.key} onSelect={setKey} keys={data.routes.map((x) => x.key)} />
 
       <Overview data={data} selected={r.key} onSelect={setKey} />
 

@@ -15,6 +15,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { HubMode, useHubMode, type HubPreset } from '@/components/hubs/HubMode'
 import { StoryCards, type Story } from '@/components/routes/StoryCards'
 import { buildHubQuestions, HUB_KEYS, scrollToTarget } from '@/lib/questions'
+import { HubsMap } from '@/components/hubs/HubsMap'
 import { GateVsEnd, HeightsControl, WeekendSlack, useSlackArrivedLate, type DistRow, type GridRow, type JchRow } from '@/components/hubs/HubExtras'
 
 type SummaryRow = {
@@ -159,7 +160,7 @@ export default function HubsPage() {
   const { data: hubMode } = useHubMode()
   const slack = useSlackData()
   const [params, setParams] = useSearchParams()
-  const tab = params.get('tab') === 'carried' ? 'carried' : 'plan'
+  const tab = params.get('tab') === 'plan' ? 'plan' : 'carried'
   const pHub = params.get('hub') ?? ''
   const preset: HubPreset | undefined = HUB_KEYS[pHub] ? {
     hub: pHub, dir: params.get('dir') === 'arrive' ? 'arrive' : 'leave',
@@ -188,24 +189,28 @@ export default function HubsPage() {
 
   return (
     <Tabs value={tab} onValueChange={setTab} className="gap-5">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        {hubMode ? <HubsMap summary={data.summary} hub={qHub} onHub={setQHub} hubRoutes={hubMode.routes} /> : <Skeleton className="h-[480px]" />}
+        <div className="flex flex-col gap-4">
+          <div>
+          <h2 className="text-xl font-semibold tracking-tight">Hubs: is lateness carried out of the terminal, or built up on the road?</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            For rush-hour buses that start at one of five hubs and finish late, were they already late when they left, or did they leave about on time and fall behind on the road?
+            Data: NJ Transit's live bus feed, {fmtD(data.data_from)}–{fmtD(data.data_to)} 2026.
+          </p>
+          </div>
+          <ShortAnswer data={data} fmtD={fmtD} />
+        </div>
+      </div>
       <StoryCards stories={questions} onShow={showQuestion} hubs={qHubs} hub={qHub} onHubChange={setQHub} pickLabel="Questions about hub"
-        hint="Pick a hub. Each answer is computed from the data, and “Show me” opens the view behind it." />
+        hint="Four questions for the hub you pick, each answered from the data. “Show me” opens the view behind it." />
       <TabsList className="h-auto max-w-full flex-wrap">
-        <TabsTrigger value="plan">Plan my trip</TabsTrigger>
         <TabsTrigger value="carried">Late from the terminal, or on the road?</TabsTrigger>
+        <TabsTrigger value="plan">Plan my trip</TabsTrigger>
       </TabsList>
       <TabsContent value="plan" id="hub-plan" className="scroll-mt-20"><HubMode key={preset ? `${preset.hub}-${preset.dir}-${preset.days}-${preset.hour}` : 'default'} preset={preset} /></TabsContent>
       <TabsContent value="carried">
     <div className="flex flex-col gap-5">
-      <div className="max-w-4xl">
-        <h2 className="text-xl font-semibold tracking-tight">Hubs: is lateness carried out of the terminal, or built up on the road?</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          For rush-hour buses that start at one of five hubs and finish late, were they already late when they left, or did they leave about on time and fall behind on the road?
-          Data: NJ Transit's live bus feed, {fmtD(data.data_from)}–{fmtD(data.data_to)} 2026.
-        </p>
-      </div>
-
-      <ShortAnswer data={data} fmtD={fmtD} />
 
       <div className="grid gap-3 md:grid-cols-3">
         <Card className="gap-2">

@@ -12,6 +12,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { KpiTiles } from '@/components/routes/KpiTiles'
 import { MetricLegend } from '@/components/routes/MetricLegend'
 import { RouteCombobox } from '@/components/routes/RouteCombobox'
+import { RoutesMiniMap } from '@/components/routes/RoutesMiniMap'
 import { StoryCards, type Story } from '@/components/routes/StoryCards'
 import { useCubeStore } from '@/hooks/useCubeStore'
 import { cn } from '@/lib/utils'
@@ -196,6 +197,7 @@ function AllRoutes({ store }: { store: any }) {
 
   return (
     <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       <div>
         <h2 className="text-xl font-semibold tracking-tight">All routes</h2>
         <p className="text-sm text-muted-foreground">
@@ -203,6 +205,8 @@ function AllRoutes({ store }: { store: any }) {
           {fmtCount(man.counts.arrivals)} observed arrivals at {man.counts.stops.toLocaleString()} stops on {man.counts.routes} routes.{' '}
           {full.length} full days ({full.filter((x: any) => !x.weekend).length} weekdays, {full.filter((x: any) => x.weekend).length} weekend days).
         </p>
+      </div>
+        <RoutesMiniMap routes={man.counts.routes} />
       </div>
 
       <StoryCards stories={stories} onShow={showStory} hubs={storyHubs} hub={storyHub} onHubChange={setStoryHub} />
