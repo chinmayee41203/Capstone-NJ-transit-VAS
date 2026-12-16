@@ -1,6 +1,6 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import { Link, NavLink, Navigate, Route, Routes } from 'react-router'
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router'
 import { NjtLogo } from '@/components/NjtLogo'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -37,6 +37,13 @@ function ThemeToggle() {
       {dark ? <Sun /> : <Moon />}
     </Button>
   )
+}
+
+// Opening another page starts at its top. Changes inside a page (?route=, ?tab=) keep the scroll.
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  return null
 }
 
 export default function App() {
@@ -79,6 +86,7 @@ export default function App() {
 
       <main className="mx-auto max-w-[1600px] px-4 py-6">
         <Suspense fallback={<div className="flex flex-col gap-4"><Skeleton className="h-8 w-1/2" /><Skeleton className="h-64" /></div>}>
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<Navigate to="/hubs" replace />} />
             <Route path="/personal" element={<PersonalPage />} />

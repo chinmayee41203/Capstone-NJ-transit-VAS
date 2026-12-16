@@ -349,6 +349,13 @@ function AllRoutes({ store }: { store: any }) {
               Day by day: reliability each hour, trips NJ Transit announced as cancelled, and delay and detour alerts.
               Click a cancellation or a single-route alert to select that route. Alerts are per route, so a selected stop or stretch doesn't change this panel.
             </CardDescription>
+            <CardAction>
+              {/* Clears what this panel listens to: the route (with its direction and stretch), the days and the hours. */}
+              <Button variant="outline" size="sm" disabled={sel.route == null && sel.daytype == null && !sel.hours}
+                onClick={() => set({ route: null, dir: null, segment: null, daytype: null, hours: null })}>
+                <RotateCcw /> Reset
+              </Button>
+            </CardAction>
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <p ref={disSumEl} className="text-sm" />
