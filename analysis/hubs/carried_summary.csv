@@ -1,11 +1,11 @@
-hub,period,late_all,carried_all,late_before,carried_before,late_after,carried_after,first_stop_mi_before,change_pts
-Port Authority,PM,9844,62.9,5225,70.7,3948,50.4,8.0,-20.3
-Journal Square,PM,960,48.5,549,50.1,353,46.2,0.33,-3.9
-Hoboken,PM,867,40.0,526,39.5,300,42.0,0.27,2.5
-Newark Penn,PM,1766,39.2,948,41.6,700,35.1,0.29,-6.5
-Secaucus,PM,305,38.7,167,40.1,116,35.3,0.38,-4.8
-Secaucus,AM,53,45.3,27,51.9,22,36.4,0.44,-15.5
-Hoboken,AM,630,40.2,389,41.6,199,35.7,0.27,-5.9
-Port Authority,AM,2131,27.8,1125,31.1,872,24.9,3.02,-6.2
-Journal Square,AM,777,25.6,443,28.2,284,22.2,0.33,-6.0
-Newark Penn,AM,1401,19.9,747,22.8,546,15.2,0.29,-7.6
+hub,period,late_all,carried_all,late_before,carried_before,late_after,carried_after,first_stop_mi_before,late_after_weekday,carried_after_weekday,late_after_weekend,carried_after_weekend,change_pts
+Port Authority,PM,15840,56.8,5225,70.7,9944,48.2,8.0,8752,45.8,1192,66.1,-22.5
+Journal Square,PM,1494,47.3,549,50.1,887,45.4,0.33,702,48.7,185,33.0,-4.7
+Hoboken,PM,1343,39.8,526,39.5,776,40.3,0.27,583,35.5,193,54.9,0.8
+Newark Penn,PM,2900,38.6,948,41.6,1834,36.7,0.29,1508,38.1,326,30.1,-4.9
+Secaucus,PM,471,32.3,167,40.1,282,26.6,0.38,252,28.2,30,13.3,-13.5
+Secaucus,AM,85,44.7,27,51.9,54,40.7,0.44,40,45.0,14,28.6,-11.2
+Hoboken,AM,994,39.2,389,41.6,563,36.9,0.27,494,39.1,69,21.7,-4.7
+Port Authority,AM,3445,25.5,1125,31.1,2186,23.1,3.02,1847,17.3,339,54.6,-8.0
+Journal Square,AM,1259,25.3,443,28.2,766,23.9,0.33,672,23.7,94,25.5,-4.3
+Newark Penn,AM,2239,18.2,747,22.8,1384,15.3,0.29,1211,15.1,173,16.8,-7.5

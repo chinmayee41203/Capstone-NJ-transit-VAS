@@ -75,7 +75,7 @@ Carried share among late trips (number of late trips in brackets).
 ## Cautions
 
 - **The "after" window is short:** Nov 20–30, 10 days, including Thanksgiving (Nov 26–27, reduced service). Data through Dec 10 will roughly double it, so re-run then.
-- Arrival times are the feed's last prediction before a stop drops out. A GPS check found them about 25 seconds early on average, with 91–95% within 2 minutes (`analysis/gps_check/`). Times at the terminal gate itself are less precise.
+- Arrival times are the feed's last prediction before a stop drops out. A GPS check found them about 20–30 seconds early, with 92–97% within 2 minutes (`analysis/gps_check/`). Times at the terminal gate itself are less precise.
 - Secaucus has few rush-hour trips; treat its numbers as indicative only.
 
 ## Hub mode ("Plan my trip" on the Hubs page)
@@ -93,3 +93,23 @@ First readings (weekdays):
 
 - **Journal Square, leaving at 5 PM:** 12% of buses (mostly the 87 and 119 passing through) leave more than a minute ahead of schedule. Be at the stop 4 minutes early; typical bus 4 minutes late.
 - **Port Authority, arriving at 5 PM:** typical bus 18 minutes late, only 6% on time. Leave a 40-minute buffer (46 for something you can't miss). The last half mile (helix and ramps) adds the most in the evening.
+
+## Final data (Nov 5 – Dec 13): the answer
+
+Re-run on Dec 15 with the third export (Dec 1 – Dec 13, 8:59 PM). The "after" window is now Nov 20 – Dec 13: 16 weekdays and 8 weekend days. The terminal stop stayed in the feed every week (97–100% at all five hubs).
+
+| Carried share, from Nov 20 | Evening, whole week | Evening, weekdays | Evening, weekends | Morning, whole week |
+|---|---|---|---|---|
+| Port Authority | **48.2%** (9,944) | **45.8%** (8,752) | **66.1%** (1,192) | 23.1% (2,186) |
+| Journal Square | 45.4% (887) | 48.7% (702) | 33.0% (185) | 23.9% (766) |
+| Hoboken | 40.3% (776) | 35.5% (583) | 54.9% (193) | 36.9% (563) |
+| Newark Penn | 36.7% (1,834) | 38.1% (1,508) | 30.1% (326) | 15.3% (1,384) |
+| Secaucus | 26.6% (282) | 28.2% (252) | too few (30) | 40.7% (54) |
+
+Late trips in brackets. Port Authority evening, week by week: 51.3% (Nov 20–25), 60.2% (Thanksgiving week), 44.7% (Nov 30 – Dec 6), 47.1% (Dec 7–13). Saturdays run 60–81% every week.
+
+**Reading:**
+- Mostly built up on the road.
+- Port Authority's evening share fell from 50.4% at the check-in (Nov 20–30) to 48.2%. By the proposal's test (below 50% over the whole week) "carried in the evening" is wrong, narrowly.
+- By the check-in's weekday test (below 47.5%) Port Authority on weekdays is built up, like the other hubs.
+- Weekends at Port Authority are carried, in the evening (66%) and even in the morning (55%, against 17% on weekdays). The proposal flagged exactly this in week one and said to report weekdays and weekends separately if they kept disagreeing. They did, so the Hubs page now shows both.

@@ -89,7 +89,7 @@ export default function PersonalPage() {
         <DelayCard r={r} days={days} />
         <CrowdCard r={r} days={days} />
         <LateCard r={r} />
-        <BreakdownCard r={r} />
+        <BreakdownCard r={r} span={`${fmtDate(data.data_from)} and ${fmtDate(data.data_to)}`} />
         <HandlingCard r={r} />
       </div>
       <TimetableCard r={r} data={data} />
@@ -319,7 +319,7 @@ function LateCard({ r }: { r: Route }) {
               {[...r.causes].sort((a: any, b: any) => b.alerts - a.alerts).map((c: any) => <Badge key={c.cause} variant="secondary">{c.cause} <span className="text-muted-foreground">· {c.alerts}</span></Badge>)}
             </div>
           ) : <p className="text-muted-foreground">{r.variant ? 'Alerts are posted for route 88 as a whole: select 88.' : 'No causes reported in NJ Transit alerts for this route.'}</p>}
-          <p className="mt-1 text-xs text-muted-foreground">Number of NJ Transit alerts mentioning each cause, Nov 2026.</p>
+          <p className="mt-1 text-xs text-muted-foreground">Number of NJ Transit alerts mentioning each cause, Nov–Dec 2026.</p>
         </div>
       </CardContent>
     </Card>
@@ -327,7 +327,7 @@ function LateCard({ r }: { r: Route }) {
 }
 
 // ---------------------------------------------------------------- breakdowns: wait for the next bus
-function BreakdownCard({ r }: { r: Route }) {
+function BreakdownCard({ r, span }: { r: Route; span: string }) {
   const v = r.vanished
   return (
     <Card>
@@ -342,12 +342,12 @@ function BreakdownCard({ r }: { r: Route }) {
           <div className="rounded-md bg-muted p-3"><div className="text-xs text-muted-foreground">Worst cases</div><div className="text-xl font-semibold tabular-nums">{v.p90_wait_min != null ? `${v.p90_wait_min} min` : '–'}</div><div className="text-xs text-muted-foreground">9 in 10 within this</div></div>
         </div>
         <p className="text-muted-foreground">
-          {v.trips === 0 ? 'No trips vanished mid-route this month.' : <>
+          {v.trips === 0 ? 'No trips vanished mid-route in this period.' : <>
             Normally a bus comes every <b className="text-foreground">{r.daytime_headway_min ?? '?'} min</b> in the daytime. When one vanished, the next one arrived within 20 minutes {v.within_20_pct != null ? <b className="text-foreground">{v.within_20_pct.toFixed(0)}%</b> : '–'} of the time.
-            {v.trips < 10 && ' Only a handful of cases this month, so treat these as rough.'}
+            {v.trips < 10 && ' Only a handful of cases in this period, so treat these as rough.'}
           </>}
         </p>
-        {r.cancellations > 0 && <p className="text-muted-foreground">NJ Transit also announced <b className="text-foreground">{r.cancellations}</b> cancelled trip{r.cancellations > 1 ? 's' : ''} on this route in November.</p>}
+        {r.cancellations > 0 && <p className="text-muted-foreground">NJ Transit also announced <b className="text-foreground">{r.cancellations}</b> cancelled trip{r.cancellations > 1 ? 's' : ''} on this route between {span}.</p>}
       </CardContent>
     </Card>
   )
@@ -367,7 +367,7 @@ function HandlingCard({ r }: { r: Route }) {
     <Card>
       <CardHeader>
         <CardTitle>How delays are handled</CardTitle>
-        <CardDescription>What happens to a late bus, from following every trip this month. Dispatcher actions themselves aren't recorded.</CardDescription>
+        <CardDescription>What happens to a late bus, from following every trip in this period. Dispatcher actions themselves aren't recorded.</CardDescription>
       </CardHeader>
       <CardContent className="text-sm">
         <Row label="Late starts that recover on the road" value={`${h.late_start_ended_on_time_pct?.toFixed(0)}%`} note={`Of ${h.late_starts?.toLocaleString()} trips that started 5+ min late, the share that finished on time. ${h.late_start_got_worse_pct?.toFixed(0)}% got even later.`} />
@@ -464,14 +464,14 @@ function FareCard({ r, data }: { r: Route; data: Data }) {
           {interstate && ' Trips to or from New York use the interstate prices.'}
         </CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div className="flex flex-col gap-2">
+      <CardContent className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="flex min-w-0 flex-col gap-2">
           {fr.zones.map((z: any) => (
             <div key={z.zone} className="flex gap-3 rounded-md border p-3">
               <div className="grid size-9 shrink-0 place-items-center rounded-md bg-primary text-sm font-semibold text-primary-foreground">{z.zone}</div>
               <div className="min-w-0">
                 <div className="font-medium">Zone {z.zone} · {z.area}</div>
-                <div className="text-sm text-muted-foreground">{z.stops.join(' · ')}</div>
+                <div className="text-sm break-words text-muted-foreground">{z.stops.join(' · ')}</div>
               </div>
             </div>
           ))}

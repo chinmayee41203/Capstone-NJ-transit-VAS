@@ -34,7 +34,9 @@ function stretchStory(S) {
       const list = S.routeStopList(r, dir);
       if (list.length < 15) continue;
       const g = S.groupBins({ daytype: 0, route: r, dir }, S.nStops, i => S.S[i]);
-      const P = list.filter(p => g.n[p.s] >= 15).map(p => ({ ...p, med: quantileFromBins(g.bins, 0.5, p.s * S.NB) }));
+      // Only stops most trips serve: a once-a-day variant stop can't speak for the route.
+      const busiest = Math.max(0, ...list.map((p) => g.n[p.s]));
+      const P = list.filter(p => g.n[p.s] >= Math.max(15, 0.25 * busiest)).map(p => ({ ...p, med: quantileFromBins(g.bins, 0.5, p.s * S.NB) }));
       for (let i = 0, j = 0; i < P.length; i++) {
         while (j < P.length && P[j].dist - P[i].dist < 3) j++;
         if (j >= P.length) break;

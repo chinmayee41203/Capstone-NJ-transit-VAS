@@ -16,6 +16,7 @@ import { HubMode } from '@/components/hubs/HubMode'
 type SummaryRow = {
   hub: string; period: 'AM' | 'PM'; late_all: number; carried_all: number; late_before: number; carried_before: number
   late_after: number; carried_after: number; first_stop_mi_before: number; change_pts: number
+  late_after_weekday: number; carried_after_weekday: number; late_after_weekend: number; carried_after_weekend: number
 }
 type WindowRow = { hub: string; period: 'AM' | 'PM'; time_window: string; late_trips: number; carried_pct: number; terminal_seen_pct: number; first_stop_median_mi: number }
 type HubsData = { built: string; data_from: string; data_to: string; hubs: string[]; summary: SummaryRow[]; windows: WindowRow[] }
@@ -80,36 +81,51 @@ function FeedChangeInfo({ hubs }: { hubs: string[] }) {
   )
 }
 
-// The answer to the page's question, computed from the terminal-measured ("after") numbers.
-function ShortAnswer({ data, fmtD }: { data: HubsData; fmtD: (s: string) => string }) {
+// Headline numbers, all from the terminal-measured ("after") window.
+function hubFacts(data: HubsData) {
   const get = (h: string, p: 'AM' | 'PM') => data.summary.find((s) => s.hub === h && s.period === p)
   const ok = (r?: SummaryRow) => r && r.late_after >= MIN_TRIPS
   const am = data.hubs.map((h) => get(h, 'AM')).filter(ok) as SummaryRow[]
   const njPm = data.hubs.filter((h) => h !== 'Port Authority').map((h) => get(h, 'PM')).filter(ok) as SummaryRow[]
   const pabt = get('Port Authority', 'PM')
+  const pabtAm = get('Port Authority', 'AM')
   const range = (rows: SummaryRow[]) => {
     const v = rows.map((r) => r.carried_after)
     return `${Math.round(Math.min(...v))}–${Math.round(Math.max(...v))}%`
   }
+  const closest = njPm.length ? njPm.reduce((a, b) => (Math.abs(a.carried_after - 50) < Math.abs(b.carried_after - 50) ? a : b)).hub : null
   const pabtReading = pabt ? reading(pabt.carried_after, pabt.late_after).label : null
+  return { am, njPm, pabt, pabtAm, range, closest, pabtReading }
+}
+
+const PABT_SHARE: Record<string, string> = { carried: 'most', 'about half': 'about half', 'built up': 'fewer than half' }
+
+// The answer to the page's question, computed from the terminal-measured ("after") numbers.
+function ShortAnswer({ data, fmtD }: { data: HubsData; fmtD: (s: string) => string }) {
+  const { am, njPm, pabt, pabtAm, range, closest, pabtReading } = hubFacts(data)
+  const pabtShare = PABT_SHARE[pabtReading ?? ''] ?? 'about half'
   return (
     <Card className="gap-3 border-primary/30">
       <CardHeader>
         <CardDescription className="text-xs font-medium uppercase tracking-wide">Answer</CardDescription>
         <CardTitle className="text-lg leading-snug">
           Mostly <span className="underline decoration-[var(--accent)] decoration-2 underline-offset-4">built up on the road</span>.
-          Port Authority in the evening rush is the exception: there, {pabtReading === 'carried' ? 'most' : 'about half'} of late buses are already late leaving the gate.
+          {pabtReading === 'built up'
+            ? <> Even at Port Authority in the evening rush, fewer than half of late buses are already late leaving the gate.</>
+            : <> Port Authority in the evening rush is the exception: there, {pabtShare} of late buses are already late leaving the gate.</>}
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-2 text-sm text-muted-foreground">
         <ul className="list-disc space-y-1.5 pl-5">
           {am.length > 0 && <li><b className="text-foreground">Morning rush, all five hubs: built up.</b> Only {range(am)} of late buses were already late when they left. Buses leave about on time and fall behind on the way.</li>}
-          {njPm.length > 0 && <li><b className="text-foreground">Evening rush, New Jersey hubs</b> (Journal Square, Hoboken, Newark Penn, Secaucus): <b className="text-foreground">built up too</b>, {range(njPm)}. Journal Square comes closest to half.</li>}
-          {pabt && <li><b className="text-foreground">Evening rush, Port Authority: {Math.round(pabt.carried_after)}%.</b> About half of late buses are already late at the gate; the other half lose their time after leaving (helix, Lincoln Tunnel, New Jersey streets).</li>}
+          {njPm.length > 0 && <li><b className="text-foreground">Evening rush, New Jersey hubs</b> (Journal Square, Hoboken, Newark Penn, Secaucus): <b className="text-foreground">built up too</b>, {range(njPm)}.{closest && <> {closest} comes closest to half.</>}</li>}
+          {pabt && <li><b className="text-foreground">Evening rush, Port Authority: {Math.round(pabt.carried_after)}%</b> ({pabt.late_after.toLocaleString()} late trips). {pabtShare[0].toUpperCase() + pabtShare.slice(1)} of late buses are already late at the gate; the rest lose their time after leaving (helix, Lincoln Tunnel, New Jersey streets).
+            {' '}It splits by day: <b className="text-foreground">weekdays {Math.round(pabt.carried_after_weekday)}%</b> ({reading(pabt.carried_after_weekday, pabt.late_after_weekday).label}), <b className="text-foreground">weekends {Math.round(pabt.carried_after_weekend)}%</b> ({reading(pabt.carried_after_weekend, pabt.late_after_weekend).label}).</li>}
+          {pabtAm && pabtAm.late_after_weekend >= MIN_TRIPS && <li><b className="text-foreground">Weekends are different at Port Authority:</b> even in the morning rush, {Math.round(pabtAm.carried_after_weekend)}% of late weekend buses were late leaving, against {Math.round(pabtAm.carried_after_weekday)}% on weekdays. One possible reason (not tested here): with fewer buses, a bus that arrives late from New Jersey has less slack before its next trip out.</li>}
           {pabt && <li><b className="text-foreground">Why older numbers said "carried":</b> before Nov 19 lateness could only be checked across the Lincoln Tunnel, which made Port Authority evening look {Math.round(pabt.carried_before)}% carried. Tunnel delay was being counted as "late leaving".</li>}
         </ul>
         <p className="text-xs">
-          Measured at each terminal's own stop, {fmtD('2026-11-20')}–{fmtD(data.data_to)}. A short window (it includes Thanksgiving), to be re-checked with data through Dec 10.
+          Measured at each terminal's own stop, {fmtD('2026-11-20')}–{fmtD(data.data_to)}, every day of the week.
         </p>
       </CardContent>
     </Card>
@@ -135,12 +151,13 @@ export default function HubsPage() {
   if (!data) return <div className="flex flex-col gap-4"><Skeleton className="h-8 w-1/2" /><Skeleton className="h-40" /><Skeleton className="h-96" /></div>
 
   const fmtD = (s: string) => new Date(`${s}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  const facts = hubFacts(data)
   const windows = data.windows.filter((w) => w.period === period)
   const windowNames = [...new Set(windows.map((w) => w.time_window))].sort()
 
   return (
     <Tabs defaultValue="plan" className="gap-5">
-      <TabsList>
+      <TabsList className="h-auto max-w-full flex-wrap">
         <TabsTrigger value="plan">Plan my trip</TabsTrigger>
         <TabsTrigger value="carried">Late from the terminal, or on the road?</TabsTrigger>
       </TabsList>
@@ -224,6 +241,8 @@ export default function HubsPage() {
                   <TableHead>Hub</TableHead>
                   <TableHead className="text-right">Before Nov 19</TableHead>
                   <TableHead className="text-right">From Nov 20</TableHead>
+                  <TableHead className="text-right">Weekdays</TableHead>
+                  <TableHead className="text-right">Weekends</TableHead>
                   <TableHead className="text-right">Change</TableHead>
                   <TableHead>Reading now</TableHead>
                   <TableHead className="text-right">First visible stop before</TableHead>
@@ -237,6 +256,8 @@ export default function HubsPage() {
                       <TableCell className="font-medium">{r.hub}</TableCell>
                       <TableCell className="text-right tabular-nums">{r.carried_before.toFixed(1)}% <span className="text-muted-foreground">({r.late_before.toLocaleString()})</span> <Badge variant={before.variant} className="ml-1">{before.label}</Badge></TableCell>
                       <TableCell className="text-right tabular-nums">{r.carried_after.toFixed(1)}% <span className="text-muted-foreground">({r.late_after.toLocaleString()})</span></TableCell>
+                      <TableCell className="text-right tabular-nums">{r.carried_after_weekday?.toFixed(1) ?? '–'}% <span className="text-muted-foreground">({r.late_after_weekday?.toLocaleString()})</span></TableCell>
+                      <TableCell className="text-right tabular-nums">{r.late_after_weekend >= MIN_TRIPS ? <>{r.carried_after_weekend.toFixed(1)}%</> : <span className="text-muted-foreground">too few</span>} <span className="text-muted-foreground">({r.late_after_weekend?.toLocaleString()})</span></TableCell>
                       <TableCell className="text-right tabular-nums">{r.change_pts > 0 ? '+' : ''}{r.change_pts.toFixed(1)}</TableCell>
                       <TableCell><Badge variant={after.variant}>{after.label}</Badge></TableCell>
                       <TableCell className="text-right tabular-nums">{r.first_stop_mi_before.toFixed(2)} mi</TableCell>
@@ -246,7 +267,7 @@ export default function HubsPage() {
               </TableBody>
             </Table>
           </div>
-          <p className="text-xs text-muted-foreground">Numbers in brackets are late trips. "About half" means 47.5–52.5%; fewer than {MIN_TRIPS} late trips are marked "too few trips".</p>
+          <p className="text-xs text-muted-foreground">Numbers in brackets are late trips. Weekdays and weekends are both from Nov 20. "About half" means 47.5–52.5%; fewer than {MIN_TRIPS} late trips are marked "too few".</p>
         </CardContent>
       </Card>
 
@@ -288,13 +309,13 @@ export default function HubsPage() {
           <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
             <ul className="list-disc space-y-2 pl-5">
               <li><b className="text-foreground">Mornings are built up everywhere</b>, before and after: buses leave about on time and fall behind on the road.</li>
-              <li><b className="text-foreground">Evenings at the New Jersey hubs are built up too</b> (35–46% after the change). Journal Square is the closest to half.</li>
-              <li><b className="text-foreground">Port Authority evening is the only reading that changes</b>: about 71% measured across the tunnel, about 50% measured at the gate. It's still the highest of the five in the evening, by far less than it first seemed.</li>
+              <li><b className="text-foreground">Evenings at the New Jersey hubs are built up too</b> ({facts.range(facts.njPm)} after the change).{facts.closest && <> {facts.closest} is the closest to half.</>}</li>
+              {facts.pabt && <li><b className="text-foreground">Port Authority evening is the only reading that changes</b>: {Math.round(facts.pabt.carried_before)}% measured across the tunnel, {Math.round(facts.pabt.carried_after)}% measured at the gate. It's still the highest of the five in the evening, by far less than it first seemed.</li>}
             </ul>
             <p className="font-medium text-foreground">Cautions</p>
             <ul className="list-disc space-y-2 pl-5">
-              <li>The "after" window is short (Nov 20–30, including Thanksgiving). Data through Dec 10 will roughly double it.</li>
-              <li>Arrival times are the feed's last prediction before a stop drops out. A GPS check found them about 25 s early on average, 91–95% within 2 minutes. Times at the gate itself are less precise.</li>
+              <li>The "after" window is {fmtD('2026-11-20')}–{fmtD(data.data_to)}: about three and a half weeks, including Thanksgiving week. These are short-term patterns, not seasonal ones.</li>
+              <li>Arrival times are the feed's last prediction before a stop drops out. A GPS check found them about 20–30 s early, 92–97% within 2 minutes. Times at the gate itself are less precise: there GPS puts Port Authority's evening carried share a few points lower still.</li>
               <li>Secaucus has few rush-hour trips; read it as indicative only.</li>
             </ul>
           </CardContent>

@@ -11,7 +11,8 @@ Carried share = of leaving rush-hour trip runs that end more than 5 min late, th
 
     .venv/Scripts/python.exe scripts/carried_by_window.py
 
-Writes analysis/hubs/carried_by_window.csv (detail by window) and carried_summary.csv (all / before / after).
+Writes analysis/hubs/carried_by_window.csv (detail by window) and carried_summary.csv (all / before / after,
+and after split into weekdays and weekends).
 """
 import os
 import sys
@@ -54,7 +55,8 @@ SELECT hub, period,
             WHEN service_date = DATE '2026-11-19' THEN '2 change day (Nov 19)'
             WHEN service_date <= DATE '2026-11-25' THEN '3 after, pre-holiday (Nov 20-25)'
             WHEN service_date <= DATE '2026-11-29' THEN '4 Thanksgiving + weekend (Nov 26-29)'
-            ELSE '5 Mon Nov 30 (to 9 PM)' END AS time_window,
+            WHEN service_date <= DATE '2026-12-06' THEN '5 Nov 30-Dec 6'
+            ELSE '6 Dec 7-13' END AS time_window,
        count(*) FILTER (WHERE end_delay_s > 300) AS late_trips,
        round(100 * avg((first_delay_s > 300)::int) FILTER (WHERE end_delay_s > 300), 1) AS carried_pct,
        round(100 * avg((first_mi < 0.05)::int), 1) AS terminal_seen_pct,
@@ -73,7 +75,12 @@ SELECT hub, period,
        round(100 * avg((first_delay_s > 300)::int) FILTER (WHERE end_delay_s > 300 AND win = 'before'), 1) AS carried_before,
        count(*) FILTER (WHERE end_delay_s > 300 AND win = 'after') AS late_after,
        round(100 * avg((first_delay_s > 300)::int) FILTER (WHERE end_delay_s > 300 AND win = 'after'), 1) AS carried_after,
-       round(CAST(median(first_mi) FILTER (WHERE win = 'before') AS DOUBLE), 2) AS first_stop_mi_before
+       round(CAST(median(first_mi) FILTER (WHERE win = 'before') AS DOUBLE), 2) AS first_stop_mi_before,
+       -- after the change, weekdays and weekends separately (the proposal said to split them if they disagree)
+       count(*) FILTER (WHERE end_delay_s > 300 AND win = 'after' AND NOT weekend) AS late_after_weekday,
+       round(100 * avg((first_delay_s > 300)::int) FILTER (WHERE end_delay_s > 300 AND win = 'after' AND NOT weekend), 1) AS carried_after_weekday,
+       count(*) FILTER (WHERE end_delay_s > 300 AND win = 'after' AND weekend) AS late_after_weekend,
+       round(100 * avg((first_delay_s > 300)::int) FILTER (WHERE end_delay_s > 300 AND win = 'after' AND weekend), 1) AS carried_after_weekend
 FROM w GROUP BY ALL ORDER BY period DESC, carried_all DESC""").df()
 summary["change_pts"] = (summary.carried_after - summary.carried_before).round(1)
 summary.to_csv(os.path.join(OUTDIR, "carried_summary.csv"), index=False)

@@ -234,7 +234,7 @@ def main():
     # ---- dimensions
     routes = con.sql("""
         SELECT a.route_id, any_value(r.route_short_name) AS short, any_value(r.route_long_name) AS long,
-               count(*) AS n, count(DISTINCT trip_id) AS trips
+               count(*) AS n, count(DISTINCT (service_date, trip_id)) AS trips   -- trip runs: NJT reuses trip_ids day to day
         FROM a LEFT JOIN routes r USING (route_id) GROUP BY 1""").df()
     routes["short"] = routes["short"].fillna(routes["route_id"])
     routes["long"] = routes["long"].fillna("")

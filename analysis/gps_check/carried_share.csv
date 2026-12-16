@@ -1,5 +1,5 @@
 hub,period,late_trips,carried_pct_export,carried_pct_gps,late_trips_all,carried_pct_export_all,label_export,label_gps
-JSQ,AM,626,26.2,28.0,777,25.6,built up,built up
-JSQ,PM,772,47.9,45.3,960,48.5,built up,built up
-PABT,AM,1908,28.2,28.0,2131,27.8,built up,built up
-PABT,PM,8163,63.4,59.2,9844,62.9,carried,carried
+JSQ,AM,983,25.6,25.7,1259,25.3,built up,built up
+JSQ,PM,1184,47.0,42.7,1494,47.3,built up,built up
+PABT,AM,2934,26.7,26.3,3445,25.5,built up,built up
+PABT,PM,12629,57.3,51.4,15840,56.8,carried,carried

@@ -89,7 +89,9 @@ function headingInStretch(S, hub, stops) {
       const hubAt = Math.max(-1, ...list.filter((p) => stops.has(p.s)).map((p) => p.dist));
       if (hubAt < 0.6 * maxD) continue;                                                // heading TO the hub
       const g = S.groupBins({ daytype: 0, route: r, dir }, S.nStops, (i) => S.S[i]);
-      const P = list.filter((p) => g.n[p.s] >= 15).map((p) => ({ ...p, med: quantileFromBins(g.bins, 0.5, p.s * S.NB) }));
+      // Only stops most trips serve: a once-a-day variant stop can't speak for the route.
+      const busiest = Math.max(0, ...list.map((p) => g.n[p.s]));
+      const P = list.filter((p) => g.n[p.s] >= Math.max(15, 0.25 * busiest)).map((p) => ({ ...p, med: quantileFromBins(g.bins, 0.5, p.s * S.NB) }));
       for (let i = 0, j = 0; i < P.length; i++) {
         while (j < P.length && P[j].dist - P[i].dist < 2) j++;
         if (j >= P.length) break;
@@ -132,10 +134,10 @@ function hubCancellations(S, hub, stops) {
   return {
     q: `How often are trips to or from ${hub.name} cancelled?`,
     finding: cx.length
-      ? `NJ Transit announced ${cx.length} cancelled trip${cx.length > 1 ? "s" : ""} starting or ending at ${hub.name} this month, ` +
+      ? `NJ Transit announced ${cx.length} cancelled trip${cx.length > 1 ? "s" : ""} starting or ending at ${hub.name} over the whole period, ` +
         `${pct(cx.filter((a) => rush(a.when)).length, cx.length)}% of them in the rush hours. Most affected: ${top.map(([r, n]) => `route ${S.routes[r].short} (${n})`).join(", ")}. ` +
         `Most common reason: ${topCause[0]}.`
-      : `NJ Transit announced no cancelled trips starting or ending at ${hub.name} this month.`,
+      : `NJ Transit announced no cancelled trips starting or ending at ${hub.name} over the whole period.`,
     steps: ["Scroll to “Disruptions”.", top.length ? `Click route ${S.routes[top[0][0]].short} in “Most cancelled trips”.` : "Choose Weekdays.",
             "The cancelled-trip list shows each dropped departure and the reason."],
     hash: top.length ? `days=weekday&route=${encodeURIComponent(S.routes[top[0][0]].id)}` : "days=weekday",

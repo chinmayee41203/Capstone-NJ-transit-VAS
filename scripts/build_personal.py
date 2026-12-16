@@ -1,4 +1,4 @@
-"""Data for the "Personal use analysis" page: routes 87, 119, 126, 85, 88 (88C as its own slice) and 2.
+"""Data for the "Independent Analysis" page: routes 87, 119, 126, 85, 88 (88C as its own slice) and 2.
 
     .venv/Scripts/python.exe scripts/build_personal.py
 
@@ -9,8 +9,8 @@ Definitions
   rush hours        weekday 6-9 AM and 4-7 PM (scheduled time)
   on time           1 min early to 5 min late (same as the rest of the app)
   crowding          share of GPS pings where the bus reported FULL (NJ Transit only sends FULL / not full)
-  timetable         scheduled first-stop departures seen in the most recent normal week (Nov 23-25, 28, 29, 30;
-                    Thanksgiving Nov 26-27 left out), so cancelled trips on one day are filled in by the others
+  timetable         scheduled first-stop departures seen in the most recent full week (Sun Dec 6 - Sat Dec 12),
+                    so cancelled trips on one day are filled in by the others
   last changed      the "Issued" date printed on NJ Transit's official timetable for the route
   vanished trip     a trip that stopped reporting with 5+ stops still ahead after reporting at least 3 stops:
                     a breakdown, a mid-route cancellation, or lost tracking (the data can't tell which)
@@ -35,7 +35,10 @@ ORDER = ["87", "119", "126", "85", "88", "88C", "2"]
 HUBS = {"Journal Square": (40.7331, -74.0629), "Hoboken Terminal": (40.7350, -74.0275),
         "Port Authority": (40.7569, -73.9906), "Secaucus Junction": (40.7612, -74.0758),
         "Newark Penn": (40.7347, -74.1644)}
-TT_DAYS = ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-28", "2026-11-29", "2026-11-30"]
+TT_DAYS = ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12"]
+# Left out of per-day averages: Thanksgiving + Black Friday (holiday schedule) and days collection only partly covered.
+SKIP_DAYS = ["2026-11-26", "2026-11-27", "2026-11-30", "2026-12-13"]
+SKIP_SQL = ", ".join(f"DATE '{d}'" for d in SKIP_DAYS)
 CAUSES = [  # (label, regex) checked in order; first match wins. Whole words only ("ice" must not match "service").
     ("Operator (driver) availability", r"\boperator availability\b"),
     ("Equipment / mechanical", r"\bequipment\b|\bmechanical\b|\bdisabled bus\b|\bbus breakdown\b"),
@@ -101,11 +104,11 @@ SELECT rkey, CASE WHEN weekend THEN 'weekend' ELSE 'weekday' END AS days, h,
 FROM arr GROUP BY ALL ORDER BY rkey, days, h""")
 
 # trips starting per hour, averaged per day (frequency), from scheduled start times
-starts = q("""
+starts = q(f"""
 WITH s AS (
   SELECT rkey, service_date, dir, CAST(split_part(start_time, ':', 1) AS INT) % 24 AS h,
          CASE WHEN dayofweek(service_date) IN (0, 6) THEN 'weekend' ELSE 'weekday' END AS days
-  FROM keys WHERE start_time IS NOT NULL AND service_date NOT IN (DATE '2026-11-26', DATE '2026-11-27')),
+  FROM keys WHERE start_time IS NOT NULL AND service_date NOT IN ({SKIP_SQL})),
 nd AS (SELECT days, count(DISTINCT service_date) AS ndays FROM s GROUP BY 1)
 SELECT rkey, s.days, h, round(count(*)::DOUBLE / any_value(ndays), 1) AS trips_per_day
 FROM s JOIN nd USING (days) GROUP BY ALL ORDER BY rkey, s.days, h""")
@@ -127,10 +130,10 @@ WITH v AS (
 SELECT rkey, headsign, count(*) AS pings, round(100 * avg((occupancy = 'FULL')::int), 2) AS full_pct
 FROM v WHERE h IN (6, 7, 8, 16, 17, 18) GROUP BY ALL HAVING count(*) >= 300 ORDER BY rkey, full_pct DESC""")
 
-per_day = q("""
+per_day = q(f"""
 SELECT rkey, CASE dayofweek(service_date) WHEN 0 THEN 'sunday' WHEN 6 THEN 'saturday' ELSE 'weekday' END AS days,
        dir, round(count(*)::DOUBLE / count(DISTINCT service_date), 0) AS trips_per_day
-FROM keys WHERE service_date NOT IN (DATE '2026-11-26', DATE '2026-11-27') AND service_date BETWEEN DATE '2026-11-06' AND DATE '2026-11-29'
+FROM keys WHERE service_date NOT IN ({SKIP_SQL}) AND service_date >= DATE '2026-11-06'
 GROUP BY ALL ORDER BY rkey, days, dir""")
 
 # ---------------------------------------------------------------- timetable (recent normal week)
