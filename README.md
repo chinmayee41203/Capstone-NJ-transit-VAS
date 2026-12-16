@@ -31,7 +31,7 @@ The app reads only the summary files in `web/public/data/` (about 11 MB), so Nod
 
 ## Rebuild the data
 
-The raw exports (three `njt_bus_*` folders, about 1.1 GB) stay on my laptop and are not in this repo. Put the export folders next to this README (each needs its `views.sql` and `parquet/`), then run:
+The raw exports (three `njt_bus_*` folders, about 1.1 GB) are downloaded from the collector's server and are too large for this repo. Put the export folders next to this README (each needs its `views.sql` and `parquet/`), then run:
 
 ```
 python -m venv .venv
@@ -70,7 +70,7 @@ TEST_PLAN.md          the proposal's tests run on the final data, plus data and 
 **Done:** data through Dec 13 loaded, rebuilt and validated; hub results re-checked with weekdays and weekends reported separately ([TEST_PLAN.md](TEST_PLAN.md)); `WALKTHROUGHS.md` rewritten for the new app. Added Dec 15 (Hubs page; details in `analysis/hubs/hubs_log.md`): leaving the hub vs the end of the trip; why weekends differ at Port Authority (the bus's previous trip); Jersey City Heights as a no-terminal control. Added Dec 16: guided questions on the Hubs and Independent Analysis pages, and the Ask the data page, checked against a pool of 623 test questions (`web/ask-test/`).
 
 **Future scope**
-1. **Live data:** run the collector on an always-on cloud machine instead of a laptop, write each day to cloud storage, and rebuild the summaries nightly with a scheduled job, so the deployed site updates itself.
+1. **Live data:** the collector already runs on a server, so the next step is to pull its exports automatically and rebuild the summaries nightly with a scheduled job, so the deployed site updates itself instead of waiting for a manual download.
 2. **A live panel:** a small server function that relays the feed, to show buses running now next to the history.
 3. **Longer record:** keep collecting through winter, to separate seasonal patterns from these five weeks and to test weather effects (joining NOAA daily weather).
 4. **Ask the data with an AI model:** Claude would read the question, while the numbers still come from the same calculations. Left out for now because it needs a server, an API key and a spending cap on a public site.
@@ -82,7 +82,7 @@ TEST_PLAN.md          the proposal's tests run on the final data, plus data and 
 ## Limitations
 
 - About five weeks of data (Nov 5 – Dec 13), with Thanksgiving (Nov 26) on a holiday schedule. These are short-term patterns. Weekend samples at the New Jersey hubs are small.
-- The collector runs on a single laptop (a friend's, not a server), and I receive its exports, so any outage leaves a gap. The only long one is Nov 30, 9 PM to midnight, between two exports.
+- The collector runs on a public server, and I download its exports by hand and rebuild, so the app only shows data up to the last download (Dec 13). Any gap in the server's recording stays a gap here. The only long one is Nov 30, 9 PM to midnight, between two exports.
 - Times at a terminal gate are less precise than times at stops on the road.
 - Cancellations are only the ones NJ Transit announced in its alerts. Causes are shown only where NJ Transit gave one.
 - This is an independent student project, not an NJ Transit product.
