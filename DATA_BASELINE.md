@@ -1,4 +1,4 @@
-# NJ Transit Bus API: Data Baseline for the Capstone (FA550, Visual Analytics System track)
+# NJ Transit Bus API: Data Baseline for the Capstone (FA550, Visual Analytics System)
 
 Separate from the `njt-bus` sidecar. This folder is gitignored. The only shared pieces are the NJT developer login (`../.env`) and the API host.
 
@@ -150,7 +150,7 @@ Host: `https://pcsdata.njtransit.com/api/...`. Every call is a multipart-form PO
 | 11 | Terminal gate / lane | C | Gate-usage chart (Port Authority-specific) |
 | 12 | Vehicle ID / block | ID | Fleet utilization, delay-propagation chains |
 
-**VAS track fit:** the rubric asks for "connected views that support exploration". This data maps naturally onto 4 linked views: **map (stops/segments) ↔ hour×route heatmap ↔ delay distribution ↔ route profile (delay by stop sequence)**. Brushing in one view filters the others.
+**Fit for a Visual Analytics System:** the rubric asks for "connected views that support exploration". This data maps naturally onto 4 linked views: **map (stops/segments) ↔ hour×route heatmap ↔ delay distribution ↔ route profile (delay by stop sequence)**. Brushing in one view filters the others.
 
 ---
 

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NJ Transit Bus Visual Analysis System</title>
+<meta name="claude:search" content="A plain-language guide to a student data visualization project on New Jersey bus reliability. It explains whether late rush-hour buses at five bus terminals were already late leaving or fell behind on the road, with charts, an architecture diagram, how to use the app and its limits. A project write-up page with toggles and bar charts.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Plain-language project guide for a stranger: same frame as the check-in page, final data through Dec 13. */
+:root {
+  --paper: #F4F6F9;
+  --panel: #FFFFFF;
+  --ink: #131A2B;
+  --muted: #586276;
+  --rule: #D7DDE6;
+  --link: #1C5BC9;
+  --built: #1D5FC4;
+  --built-soft: #E3ECFB;
+  --carried: #C2470E;
+  --carried-soft: #FCE9DD;
+  --good: #1F7A3E;
+  --good-soft: #E1F3E6;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1320; --panel: #151C2D; --ink: #E6EAF2; --muted: #98A2B6; --rule: #273045;
+    --link: #86B2FF; --built: #7FAEFF; --built-soft: #17264A; --carried: #FF9A5C; --carried-soft: #3A2414;
+    --good: #7FD39A; --good-soft: #17301F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1320; --panel: #151C2D; --ink: #E6EAF2; --muted: #98A2B6; --rule: #273045;
+  --link: #86B2FF; --built: #7FAEFF; --built-soft: #17264A; --carried: #FF9A5C; --carried-soft: #3A2414;
+  --good: #7FD39A; --good-soft: #17301F;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+.wrap {
+  max-width: 1040px; margin: 0 auto; padding-block: 48px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 72px;
+}
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+h2 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+code { font-family: var(--font-mono); font-size: 0.85em; background: var(--panel); border: 1px solid var(--rule); border-radius: 5px; padding: 0.05em 0.35em; }
+.label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); max-width: 66ch; }
+section { display: grid; gap: 24px; min-width: 0; }
+.section-head { display: grid; gap: 10px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+.hero-text { display: grid; gap: 20px; min-width: 0; }
+.dateline { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.dateline span + span::before { content: "·"; margin-right: 14px; color: var(--rule); }
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: -0.02em; }
+.pitch { font-size: 1.2rem; line-height: 1.5; max-width: 40ch; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; padding: 10px 18px; border-radius: 6px; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.off { border-style: dashed; color: var(--muted); border-color: var(--muted); }
+.byline { font-family: var(--font-display); font-size: 0.95rem; color: var(--muted); }
+.byline b { color: var(--ink); font-weight: 600; }
+.note { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 18px 40px -24px rgba(19, 26, 43, 0.35); overflow: hidden; min-width: 0; }
+.card-head { padding: 14px 18px; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; }
+.card-head .from { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.card-head .subj { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; }
+.ask { padding: 14px 18px 16px; border-top: 1px solid var(--rule); display: grid; gap: 10px; }
+.card-head + .ask { border-top: 0; }
+.ask .q { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ask .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ask .tile b { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ask .tile span { font-size: 0.8rem; color: var(--muted); line-height: 1.3; display: block; margin-top: 2px; }
+.ask .tile.key b { color: var(--built); }
+.card-foot { padding: 10px 18px 14px; font-size: 0.75rem; color: var(--muted); font-family: var(--font-mono); border-top: 1px solid var(--rule); }
+
+/* numbers */
+.numbers { display: grid; grid-template-columns: repeat(6, 1fr); border-block: 1.5px solid var(--ink); }
+.num { padding: 18px 14px; display: grid; gap: 4px; border-left: 1px solid var(--rule); align-content: start; }
+.num:first-child { border-left: 0; padding-left: 0; }
+.num b { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+.num span { font-family: var(--font-display); font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); padding: 12px; }
+.fig-scroll svg { display: block; width: 100%; height: auto; color: var(--ink); }
+.fig-scroll svg.idea { min-width: 760px; }
+.fig-scroll svg.arch { min-width: 940px; }
+figcaption { font-size: 0.9rem; color: var(--muted); max-width: 76ch; }
+.scroll-hint { display: none; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--font-display); font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+.legend .k-box { background: var(--panel); border-color: var(--ink); }
+.legend .k-soft { background: var(--paper); border-color: var(--rule); }
+.legend .k-built { background: var(--built-soft); border-color: var(--built); }
+.legend .k-good { background: var(--good-soft); border-color: var(--good); }
+.legend .k-line-c { width: 18px; height: 4px; border: 0; background: var(--carried); vertical-align: 3px; }
+.legend .k-line-b { width: 18px; height: 4px; border: 0; background: var(--built); vertical-align: 3px; }
+
+.d-box { fill: var(--panel); stroke: currentColor; stroke-width: 1.4; }
+.d-soft { fill: var(--paper); stroke: var(--rule); stroke-width: 1.2; }
+.d-built { fill: var(--built-soft); stroke: var(--built); stroke-width: 1.6; }
+.d-good { fill: var(--good-soft); stroke: var(--good); stroke-width: 1.6; }
+.d-panel { fill: none; stroke: var(--rule); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.d-zone { fill: var(--paper); stroke: none; }
+.d-line { stroke: currentColor; stroke-width: 1.4; fill: none; }
+.d-grid { stroke: var(--rule); stroke-width: 1; }
+.d-five { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 6 5; }
+.d-dot { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 2 4; }
+.d-carried { stroke: var(--carried); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.d-builtline { stroke: var(--built); stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f-carried { fill: var(--carried); }
+.f-built { fill: var(--built); }
+.d-title { font-family: var(--font-display); font-weight: 700; font-size: 14px; fill: currentColor; }
+.d-text { font-family: var(--font-display); font-size: 12px; fill: currentColor; }
+.d-muted { font-family: var(--font-display); font-size: 11.5px; fill: var(--muted); }
+.d-mono { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+.d-zlabel { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; fill: var(--muted); }
+.d-hop { font-family: var(--font-mono); font-size: 10.5px; fill: currentColor; paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+.d-c { font-family: var(--font-display); font-weight: 700; font-size: 14px; fill: var(--carried); }
+.d-b { font-family: var(--font-display); font-weight: 700; font-size: 14px; fill: var(--built); }
+.d-good-text { font-family: var(--font-mono); font-size: 11px; fill: var(--good); font-weight: 500; }
+
+/* finding / item grids */
+.grid3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
+.grid3 li { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 1.5px solid var(--ink); min-width: 0; }
+.grid3 li .k { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.grid3 li p { font-size: 0.95rem; color: var(--muted); }
+.grid3 li.b { border-color: var(--built); }
+.grid3 li.c { border-color: var(--carried); }
+.grid3 .big { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.grid3 li.b .big { color: var(--built); }
+.grid3 li.c .big { color: var(--carried); }
+.callout { padding: 18px 20px; border-radius: 10px; background: var(--panel); border: 1px solid var(--rule); display: grid; gap: 6px; }
+.callout p { font-size: 0.95rem; color: var(--muted); max-width: 78ch; }
+
+/* before / after */
+.seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; justify-self: start; }
+.seg button { font: 600 0.95rem var(--font-display); min-height: 44px; padding: 0 18px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.dumb { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 6px 18px; }
+.db { display: grid; grid-template-columns: 9em minmax(0, 1fr) 8em; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.db:last-child { border-bottom: 0; }
+.db .nm { font-family: var(--font-display); font-weight: 600; }
+.db .vals { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-family: var(--font-display); }
+.db .vals small { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+.trk { position: relative; height: 22px; }
+.trk::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--rule); }
+.trk .half { position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 1.5px dashed var(--muted); }
+.trk .bar { position: absolute; top: 9px; height: 4px; background: var(--muted); opacity: 0.45; border-radius: 2px; }
+.trk .dot { position: absolute; top: 4px; width: 14px; height: 14px; border-radius: 50%; transform: translateX(-50%); }
+.trk .bf { background: var(--panel); border: 3px solid var(--muted); }
+.trk .af { background: var(--carried); }
+.trk .af.low { background: var(--built); }
+.key { display: flex; gap: 8px 18px; flex-wrap: wrap; font-family: var(--font-display); font-size: 0.85rem; color: var(--muted); }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+
+/* table */
+.ledger-scroll { overflow-x: auto; }
+.ledger { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ledger th { text-align: left; font-family: var(--font-mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0 16px 10px 0; border-bottom: 1.5px solid var(--ink); }
+.ledger td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ledger td:first-child { font-family: var(--font-display); font-weight: 600; width: 22%; }
+.ledger td:nth-child(2) { color: var(--muted); width: 20%; }
+
+/* status */
+.status { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.status > div { padding-top: 14px; border-top: 1.5px solid var(--ink); display: grid; gap: 10px; align-content: start; }
+.status ul { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; }
+.tag { font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.tag.must { background: var(--carried-soft); color: var(--carried); }
+.tag.nice { background: var(--built-soft); color: var(--built); }
+.tag.done { background: var(--good-soft); color: var(--good); }
+
+.foot { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; padding-top: 22px; border-top: 1.5px solid var(--ink); }
+.foot p { font-family: var(--font-display); color: var(--muted); font-size: 0.92rem; max-width: 70ch; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .numbers { grid-template-columns: repeat(3, 1fr); }
+  .num:nth-child(4) { border-left: 0; padding-left: 0; }
+  .num:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  .grid3 { grid-template-columns: repeat(2, 1fr); }
+  .scroll-hint { display: block; }
+}
+@media (max-width: 560px) {
+  .wrap { gap: 56px; padding-block: 32px 48px; }
+  .numbers { grid-template-columns: repeat(2, 1fr); }
+  .num:nth-child(n) { border-left: 1px solid var(--rule); padding-left: 14px; border-top: 0; }
+  .num:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .num:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .grid3, .status { grid-template-columns: 1fr; }
+  .db { grid-template-columns: 6.8em minmax(0, 1fr) 6.4em; gap: 10px; }
+  .ledger thead { display: none; }
+  .ledger tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--rule); }
+  .ledger td { border: 0; padding: 2px 0; width: auto !important; }
+  .ask .tiles { gap: 8px; }
+  .ask .tile b { font-size: 1.1rem; }
+}
+
+.ctrls { display: flex; flex-wrap: wrap; gap: 12px; }
+.trk .few { opacity: 0.35; }
+.bars { display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.br { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 3.5em; gap: 12px; align-items: center; }
+.br span { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+.br b { font-family: var(--font-display); font-variant-numeric: tabular-nums; text-align: right; }
+.bt { height: 18px; background: var(--paper); border-radius: 4px; overflow: hidden; }
+.bt i { display: block; height: 100%; border-radius: 4px; }
+.bt i.j { background: var(--carried); } .bt i.p { background: var(--built); }
+.run { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; }
+.run-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.run pre { margin: 0; overflow-x: auto; background: var(--paper); border-radius: 6px; padding: 12px 14px; }
+.run pre code { border: 0; background: none; padding: 0; font-size: 0.85rem; }
+.run .btn { min-height: 44px; cursor: pointer; }
+@media (max-width: 560px) { .br { grid-template-columns: minmax(0, 1fr) 3em; } .br .bt { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-text">
+      <div class="dateline"><span>Capstone project</span><span>FA550 · Visual Analytics System</span><span>Dec 2026</span></div>
+      <h1>NJ Transit Bus Visual Analysis System</h1>
+      <p class="pitch"><b>Carried or built up?</b> When a rush-hour bus out of a big New Jersey bus terminal arrives late, was it already late when it left, or did it fall behind on the road?</p>
+      <p class="lede">This page explains the project in plain words for someone who has never seen it: what it is for, what it found, how to use it, how it was built, and how far to trust it. It is built on five weeks of NJ Transit's public live bus feed (Nov 5 – Dec 13, 2026), which I recorded every 30 seconds.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/chinmayee41203/Capstone-NJ-transit-VAS" target="_blank" rel="noopener">Code and data on GitHub ↗</a>
+        <a class="btn" href="https://nj-transit-vas-capstone.vercel.app/" target="_blank" rel="noopener">Open the live app ↗</a>
+      </div>
+      <p class="byline">Built by <b>Chinmayee Mayekar</b> for the FA550 capstone</p>
+    </div>
+
+    <aside class="card" aria-label="Two real answers from the Plan my trip tab">
+      <div class="card-head">
+        <span class="from">Hubs · Plan my trip</span>
+        <span class="subj">What the app tells a commuter</span>
+      </div>
+      <div class="ask">
+        <span class="q">Journal Square · leaving · weekdays 5 PM</span>
+        <div class="tiles">
+          <div class="tile key"><b>3 min</b><span>be at the stop early</span></div>
+          <div class="tile"><b>4 min late</b><span>typical departure</span></div>
+          <div class="tile"><b>49%</b><span>left on time</span></div>
+        </div>
+      </div>
+      <div class="ask">
+        <span class="q">Port Authority · arriving · weekdays 5 PM</span>
+        <div class="tiles">
+          <div class="tile key"><b>40 min</b><span>buffer to leave (45 if you can't miss it)</span></div>
+          <div class="tile"><b>18 min late</b><span>typical arrival</span></div>
+          <div class="tile"><b>7%</b><span>arrived on time</span></div>
+        </div>
+      </div>
+      <p class="card-foot">Nov 5 – Dec 13 data · 1,155 and 2,750 buses · on time = 1 min early to 5 min late</p>
+    </aside>
+  </header>
+
+  <!-- FACTS -->
+  <section aria-label="The project at a glance">
+    <div class="numbers">
+      <div class="num"><b>22.4 M</b><span>bus arrivals observed</span></div>
+      <div class="num"><b>258</b><span>routes, 16,725 stops</span></div>
+      <div class="num"><b>5 weeks</b><span>Nov 5 – Dec 13, 2026</span></div>
+      <div class="num"><b>5</b><span>bus hubs compared</span></div>
+      <div class="num"><b>30 s</b><span>between feed snapshots</span></div>
+      <div class="num"><b>12 MB</b><span>of summaries in the app</span></div>
+    </div>
+  </section>
+
+  <!-- PURPOSE -->
+  <section>
+    <div class="section-head">
+      <span class="label">What it is for</span>
+      <h2>For the commuter deciding when to leave, and how much time to allow</h2>
+      <p class="lede">NJ Transit publishes where every bus is and when it is expected, but only right now. It keeps no history, so nobody can look back and ask how reliable the 5:15 out of Journal Square usually is. This project records that feed for five weeks and turns it into answers.</p>
+    </div>
+    <ul class="grid3">
+      <li><span class="k">The reader</span><h3>A rush-hour bus commuter</h3><p>Someone who takes the bus to or from Port Authority, Journal Square, Hoboken, Newark Penn or Secaucus at rush hour, and plans their day around it.</p></li>
+      <li><span class="k">Their question</span><h3>When should I be at the stop, and how much buffer should I leave?</h3><p>And behind it: is the bus late because the terminal sends it out late, or because of traffic on the way? The answer changes what to expect and what would fix it.</p></li>
+      <li><span class="k">What the app gives them</span><h3>A number for their hub, direction, day and hour</h3><p>"Be at the stop 3 minutes early." "Leave a 40-minute buffer." Plus maps and charts to explore any route, stop or hour.</p></li>
+    </ul>
+  </section>
+
+  <!-- IDEA -->
+  <section>
+    <div class="section-head">
+      <span class="label">The idea</span>
+      <h2>Late at the gate, or late on the road?</h2>
+      <p class="lede">Every trip that starts at a hub is timed twice: as it leaves the terminal gate, and at its last stop. Take the rush-hour trips that finish more than 5 minutes late. The share of them that were <b>already</b> more than 5 minutes late at the gate is the <b>carried share</b>. Over half means lateness is carried out of the terminal. Under half means it builds up on the road.</p>
+    </div>
+    <figure>
+      <div class="legend" aria-hidden="true">
+        <span><i class="k-line-c"></i>carried: late leaving the gate</span>
+        <span><i class="k-line-b"></i>built up: left on time, late on the road</span>
+      </div>
+      <p class="scroll-hint">Scroll sideways to see the whole chart →</p>
+      <div class="fig-scroll">
+        <svg class="idea" viewBox="0 0 1000 350" role="img" aria-label="Delay against miles after leaving the hub, for two example trips. The carried trip is already 7 minutes late at the gate and stays late to the end. The built-up trip leaves on time and climbs past 5 minutes late around mile 7. The first three miles from Port Authority are the helix and the Lincoln Tunnel.">
+          <rect x="80" y="40" width="180" height="260" class="d-zone"/>
+          <text x="170" y="72" text-anchor="middle" class="d-muted">helix + Lincoln Tunnel</text>
+          <text x="170" y="58" text-anchor="middle" class="d-mono">Port Authority</text>
+          <line x1="80" x2="800" y1="264.3" y2="264.3" class="d-grid"/>
+          <line x1="80" x2="800" y1="85.7" y2="85.7" class="d-grid"/>
+          <line x1="80" x2="800" y1="175" y2="175" class="d-five"/>
+          <text x="70" y="268" text-anchor="end" class="d-mono">0</text>
+          <text x="70" y="179" text-anchor="end" class="d-mono">5</text>
+          <text x="70" y="90" text-anchor="end" class="d-mono">10</text>
+          <text x="22" y="175" class="d-mono" transform="rotate(-90 22 175)" text-anchor="middle">minutes late</text>
+          <text x="795" y="194" text-anchor="end" class="d-muted">5 min late: the line for "late"</text>
+          <text x="80" y="322" text-anchor="middle" class="d-mono">0 mi</text>
+          <text x="260" y="322" text-anchor="middle" class="d-mono">3</text>
+          <text x="440" y="322" text-anchor="middle" class="d-mono">6</text>
+          <text x="620" y="322" text-anchor="middle" class="d-mono">9</text>
+          <text x="800" y="322" text-anchor="middle" class="d-mono">12 mi</text>
+          <text x="440" y="344" text-anchor="middle" class="d-muted">miles after leaving the hub</text>
+          <line x1="80" x2="80" y1="24" y2="300" class="d-line" stroke-width="2.4"/>
+          <text x="88" y="30" class="d-title">The gate: where the trip starts</text>
+          <polyline class="d-builtline" points="80,257.1 140,248.2 200,235.7 260,222.9 320,207.1 380,191.1 440,176.8 500,164.3 560,155.4 620,143.0 680,132.1 740,123.2 800,114.3"/>
+          <polyline class="d-carried" points="80,139.3 140,132.1 200,135.7 260,123.2 320,128.6 380,117.9 440,114.3 500,116.1 560,105.4 620,101.8 680,92.9 740,89.3 800,82.1"/>
+          <circle cx="80" cy="139.3" r="6" class="f-carried"/><circle cx="800" cy="82.1" r="6" class="f-carried"/>
+          <circle cx="80" cy="257.1" r="6" class="f-built"/><circle cx="800" cy="114.3" r="6" class="f-built"/>
+          <text x="96" y="160" class="d-c" font-size="12">7 min late at the gate</text>
+          <text x="96" y="284" class="d-b" font-size="12">on time at the gate</text>
+          <text x="816" y="80" class="d-c">Carried</text>
+          <text x="816" y="96" class="d-muted">late leaving the gate</text>
+          <text x="816" y="122" class="d-b">Built up</text>
+          <text x="816" y="138" class="d-muted">left on time,</text>
+          <text x="816" y="153" class="d-muted">late on the road</text>
+          <text x="816" y="230" class="d-mono">end of trip:</text>
+          <text x="816" y="245" class="d-mono">both count as late</text>
+        </svg>
+      </div>
+      <figcaption>Two made-up example trips, drawn to show the idea. Both end late, but only the orange one was late leaving. If most late trips look orange, the terminal is the problem. If most look blue, it's the road.</figcaption>
+    </figure>
+    <div class="callout">
+      <h3>Words used on this page</h3>
+      <p><b>Hub:</b> one of five big bus terminals: Port Authority Bus Terminal (New York), Journal Square, Hoboken Terminal, Newark Penn Station and Secaucus Junction. A trip "leaves a hub" when its route starts within 300 m of the terminal. · <b>Rush hour:</b> scheduled to leave 6–9 AM or 4–7 PM. · <b>On time:</b> from 1 minute early to 5 minutes late, a common transit standard. · <b>Late:</b> more than 5 minutes behind the timetable.</p>
+    </div>
+  </section>
+
+  <!-- ANSWER -->
+  <section>
+    <div class="section-head">
+      <span class="label">The answer</span>
+      <h2>Mostly built up on the road. Port Authority on weekends is the exception.</h2>
+      <p class="lede">The dot shows each hub's carried share; the dashed line is 50%. Left of the line, late buses mostly left the gate on time and lost the minutes on the road. Pick weekdays or weekends: the two tell different stories at Port Authority.</p>
+    </div>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Rush period"><button type="button" id="p-PM" data-p="PM" aria-pressed="true">Evening rush</button><button type="button" id="p-AM" data-p="AM" aria-pressed="false">Morning rush</button></div>
+      <div class="seg" role="group" aria-label="Days"><button type="button" id="d-wd" data-d="wd" aria-pressed="true">Weekdays</button><button type="button" id="d-we" data-d="we" aria-pressed="false">Weekends</button></div>
+    </div>
+    <div class="dumb" id="dumb"></div>
+    <div class="key"><span><i style="background:var(--carried)"></i>over 50%: carried</span><span><i style="background:var(--built)"></i>under 50%: built up</span><span>Measured at the gate, Nov 20 – Dec 13. Bracket: late trips behind the number.</span></div>
+    <ul class="grid3">
+      <li class="b"><span class="k">Morning rush · all five hubs</span><span class="big">15–41%</span><p>Built up. Buses leave about on time and fall behind on the way.</p></li>
+      <li class="b"><span class="k">Evening rush · Port Authority weekdays</span><span class="big">46%</span><p>Built up, just. Fewer than half of late buses were late at the gate; the helix, the Lincoln Tunnel and New Jersey streets do the rest.</p></li>
+      <li class="c"><span class="k">Evening rush · Port Authority weekends</span><span class="big">66%</span><p>Carried. Most late weekend buses were already late leaving. Even weekend mornings reach 55%.</p></li>
+    </ul>
+  </section>
+
+  <!-- WHY -->
+  <section>
+    <div class="section-head">
+      <span class="label">Why</span>
+      <h2>A terminal resets the clock. Open road doesn't.</h2>
+      <p class="lede">To check what "carried" looks like with no terminal, I compared Jersey City Heights, a busy stretch that about a dozen routes drive straight through. There, a late bus has no layover to catch up in.</p>
+    </div>
+    <div class="bars" id="reset" aria-label="Of buses that came in more than 5 minutes late, share that left more than 5 minutes late"></div>
+    <p class="note">Of buses that came in more than 5 minutes late, the share that went out more than 5 minutes late. Evening rush, Nov 20 – Dec 13. Port Authority: the same bus's next trip out.</p>
+    <ul class="grid3">
+      <li><span class="k">Layovers absorb delay</span><h3>Most late arrivals leave on time</h3><p>A bus reaching Port Authority late usually leaves on time on its next trip, because the schedule gives it about 24 minutes before it goes out again.</p></li>
+      <li><span class="k">But not on weekends</span><h3>Inbound buses are later</h3><p>Weekend layovers aren't shorter (23 vs 24 min). Inbound buses arrive later, so 40% of weekend turns have no time left, against 31% on weekdays. That explains about half the weekend gap; the rest is still unexplained.</p></li>
+      <li><span class="k">The gate is slow too</span><h3>Fresh buses still leave late</h3><p>On weekday evenings 42% of departures are a bus's first trip of the day. Even those are late at the gate 41% of the time when the trip ends late: getting into the terminal is slow.</p></li>
+    </ul>
+  </section>
+
+  <!-- USE -->
+  <section>
+    <div class="section-head">
+      <span class="label">How to use the app</span>
+      <h2>Four pages, all driven by clicking, dragging or asking</h2>
+      <p class="lede">Every chart is linked: choose a route, an hour or a stretch of road in one view and the others follow. The selection is saved in the address bar, so a link reopens exactly what you were looking at.</p>
+    </div>
+    <div class="ledger-scroll">
+      <table class="ledger">
+        <thead><tr><th scope="col">Page</th><th scope="col">For</th><th scope="col">Try this</th></tr></thead>
+        <tbody>
+          <tr><td>Hubs</td><td>The commuter</td><td><b>Plan my trip:</b> pick Port Authority, "Arriving at", Weekdays, 5 PM. You get the buffer to leave and how late the typical bus is. <b>Late from the terminal, or on the road?:</b> the answer above, with the before/after chart, the gate vs end-of-trip chart, the weekend test and the Jersey City Heights control.</td></tr>
+          <tr><td>All routes</td><td>Anyone curious</td><td>Open "Start with a question" and press <b>Show me</b>. Or choose Weekdays and drag 5 PM to 8 PM on the hour axis: the map, the route ranking and the delay chart all switch to the evening rush, and route 822 jumps to the top (3% on time).</td></tr>
+          <tr><td>Independent Analysis</td><td>My own six routes</td><td>Routes 87, 119, 126, 85, 88 and 2: how often each is on time, the worst hour, how often buses come, and a fare calculator. Hubs and this page also open with "Start with a question" cards, each with a <b>Show me</b> button.</td></tr>
+          <tr><td>Ask the data</td><td>Anyone with a question</td><td>Type a question, or use the search box at the top of any page: "How early should I be at Journal Square at 5 PM?" The answer, a chart and how it was worked out come from the same data, in your browser. Off-topic questions (weather, trains, "where is my bus now") get an honest "I can't tell from this data" instead of a guess.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section>
+    <div class="section-head">
+      <span class="label">How it was built</span>
+      <h2>From a live feed to a website that runs without a server</h2>
+      <p class="lede">The live feed forgets everything, so the project starts with a recorder. Each later stage makes the data smaller: about 1.1 GB of recordings become 12 MB of summaries, and the website only ever loads the summaries.</p>
+    </div>
+    <figure>
+      <div class="legend" aria-hidden="true">
+        <span><i class="k-box"></i>code that runs</span>
+        <span><i class="k-soft"></i>data on disk</span>
+        <span><i class="k-good"></i>check</span>
+        <span><i class="k-built"></i>the commuter's page</span>
+      </div>
+      <p class="scroll-hint">Scroll sideways to see the whole diagram →</p>
+      <div class="fig-scroll">
+        <svg class="arch" viewBox="0 0 1180 470" role="img" aria-label="Architecture in three zones. Collect: the GTFS-Realtime feed is polled every 30 seconds by a collector, which archives every response and exports three sets of tables, about 1.1 GB. Process, in Python and DuckDB: the exports are merged into 22.4 million arrivals, build scripts count them into delay bands and hub summaries, and two checks verify the result. Show: 12 MB of summaries are loaded by a React website with three pages.">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <rect x="20" y="20" width="290" height="430" rx="12" class="d-panel"/>
+          <text x="40" y="46" class="d-zlabel">1 · RECORD</text>
+          <text x="290" y="46" text-anchor="end" class="d-mono">every 30 s</text>
+          <rect x="390" y="20" width="360" height="430" rx="12" class="d-panel"/>
+          <text x="410" y="46" class="d-zlabel">2 · PROCESS</text>
+          <text x="730" y="46" text-anchor="end" class="d-mono">Python + DuckDB</text>
+          <rect x="830" y="20" width="330" height="430" rx="12" class="d-panel"/>
+          <text x="850" y="46" class="d-zlabel">3 · SHOW</text>
+          <text x="1140" y="46" text-anchor="end" class="d-mono">React website</text>
+
+          <rect x="45" y="68" width="240" height="84" rx="8" class="d-box"/>
+          <text x="165" y="94" text-anchor="middle" class="d-title">NJ Transit live feed</text>
+          <text x="165" y="114" text-anchor="middle" class="d-muted">public, real time,</text>
+          <text x="165" y="129" text-anchor="middle" class="d-muted">keeps no history</text>
+          <text x="165" y="145" text-anchor="middle" class="d-mono">predictions · GPS · alerts</text>
+          <line x1="165" y1="152" x2="165" y2="196" class="d-line" marker-end="url(#arw)"/>
+          <text x="174" y="179" class="d-hop">asked every 30 s</text>
+
+          <rect x="45" y="198" width="240" height="84" rx="8" class="d-box"/>
+          <text x="165" y="224" text-anchor="middle" class="d-title">Collector</text>
+          <text x="165" y="244" text-anchor="middle" class="d-muted">saves every answer</text>
+          <text x="165" y="259" text-anchor="middle" class="d-muted">since Nov 5</text>
+          <text x="165" y="275" text-anchor="middle" class="d-mono">runs on a public server</text>
+          <line x1="165" y1="282" x2="165" y2="326" class="d-line" marker-end="url(#arw)"/>
+          <text x="174" y="309" class="d-hop">exported</text>
+
+          <rect x="45" y="328" width="240" height="96" rx="8" class="d-soft"/>
+          <text x="165" y="354" text-anchor="middle" class="d-title">Recorded tables</text>
+          <text x="165" y="374" text-anchor="middle" class="d-muted">stops passed, trips, routes,</text>
+          <text x="165" y="389" text-anchor="middle" class="d-muted">GPS pings, alerts</text>
+          <text x="165" y="410" text-anchor="middle" class="d-mono">3 exports · 1.1 GB</text>
+
+          <path d="M285 376 H350 V110 H413" class="d-line" marker-end="url(#arw)"/>
+          <text x="350" y="232" text-anchor="middle" class="d-hop">merged</text>
+
+          <rect x="415" y="68" width="310" height="84" rx="8" class="d-box"/>
+          <text x="570" y="94" text-anchor="middle" class="d-title">Arrival times worked out</text>
+          <text x="570" y="114" text-anchor="middle" class="d-muted">a stop leaves the feed when the bus passes;</text>
+          <text x="570" y="129" text-anchor="middle" class="d-muted">its last prediction is the arrival</text>
+          <text x="570" y="144" text-anchor="middle" class="d-mono">exports.py</text>
+          <line x1="570" y1="152" x2="570" y2="196" class="d-line" marker-end="url(#arw)"/>
+          <text x="579" y="179" class="d-hop">22.4 M arrivals</text>
+
+          <rect x="415" y="198" width="310" height="96" rx="8" class="d-box"/>
+          <text x="570" y="224" text-anchor="middle" class="d-title">Summaries built</text>
+          <text x="570" y="244" text-anchor="middle" class="d-muted">route × stop × hour, in 11 delay bands;</text>
+          <text x="570" y="260" text-anchor="middle" class="d-muted">hub shares; plan-my-trip tables</text>
+          <text x="570" y="282" text-anchor="middle" class="d-mono">scripts/build_*.py</text>
+          <line x1="570" y1="294" x2="570" y2="336" class="d-line" marker-end="url(#arw)"/>
+          <text x="579" y="320" class="d-hop">checked by</text>
+
+          <rect x="415" y="338" width="310" height="86" rx="8" class="d-good"/>
+          <text x="570" y="362" text-anchor="middle" class="d-title">Checks</text>
+          <text x="570" y="382" text-anchor="middle" class="d-muted">totals match the recordings</text>
+          <text x="570" y="398" text-anchor="middle" class="d-muted">GPS: 92–97% within 2 minutes</text>
+          <text x="570" y="415" text-anchor="middle" class="d-good-text">ALL PASS</text>
+
+          <path d="M725 246 H790 V110 H853" class="d-line" marker-end="url(#arw)"/>
+          <text x="790" y="166" text-anchor="middle" class="d-hop">saved as</text>
+          <text x="790" y="181" text-anchor="middle" class="d-hop">small files</text>
+
+          <rect x="855" y="68" width="280" height="84" rx="8" class="d-soft"/>
+          <text x="995" y="94" text-anchor="middle" class="d-title">Summary files · 12 MB</text>
+          <text x="995" y="114" text-anchor="middle" class="d-muted">in the GitHub repo,</text>
+          <text x="995" y="129" text-anchor="middle" class="d-muted">no database, no server</text>
+          <text x="995" y="145" text-anchor="middle" class="d-mono">web/public/data</text>
+          <line x1="995" y1="152" x2="995" y2="196" class="d-line" marker-end="url(#arw)"/>
+          <text x="1004" y="179" class="d-hop">loaded in your browser</text>
+
+          <rect x="855" y="198" width="280" height="226" rx="8" class="d-box"/>
+          <text x="995" y="222" text-anchor="middle" class="d-title">The website</text>
+          <text x="995" y="240" text-anchor="middle" class="d-mono">React · Recharts · D3 · MapLibre</text>
+          <rect x="871" y="254" width="248" height="46" rx="6" class="d-soft"/>
+          <text x="995" y="273" text-anchor="middle" class="d-text">Independent Analysis</text>
+          <text x="995" y="290" text-anchor="middle" class="d-muted">my six routes, fares</text>
+          <rect x="871" y="308" width="248" height="46" rx="6" class="d-soft"/>
+          <text x="995" y="327" text-anchor="middle" class="d-text">All routes</text>
+          <text x="995" y="344" text-anchor="middle" class="d-muted">five linked views, guided questions</text>
+          <rect x="871" y="362" width="248" height="50" rx="6" class="d-built"/>
+          <text x="995" y="382" text-anchor="middle" class="d-text">Hubs</text>
+          <text x="995" y="399" text-anchor="middle" class="d-muted">Plan my trip · carried or built up</text>
+        </svg>
+      </div>
+      <figcaption>Everything after the collector can be rebuilt from the recordings with the scripts in the repo. The raw recordings are downloaded from the collector's server and are too large for the repo; the summaries are in the repo, so the website runs anywhere.</figcaption>
+    </figure>
+    <div class="run">
+      <div class="run-head"><h3>Run it yourself</h3><button type="button" id="copy" class="btn">Copy</button></div>
+      <pre><code id="cmds">git clone https://github.com/chinmayee41203/Capstone-NJ-transit-VAS.git
+cd Capstone-NJ-transit-VAS/web
+npm install
+npm run dev</code></pre>
+      <p class="note">Needs Node.js 20.19 or newer. Then open http://localhost:5173. Or skip all this and use the <a href="https://nj-transit-vas-capstone.vercel.app/" target="_blank" rel="noopener">live app</a>.</p>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section>
+    <div class="section-head">
+      <span class="label">How far to trust it</span>
+      <h2>What was checked, and what could still mislead</h2>
+    </div>
+    <ul class="grid3">
+      <li><span class="k">Checked</span><h3>Arrival times match GPS</h3><p>The feed's arrival times were compared with the buses' own GPS at 286,239 stop passings. They run 21–26 seconds early, and 92–97% are within 2 minutes.</p></li>
+      <li><span class="k">Could mislead</span><h3>The feed changed on Nov 19</h3><p>Before then it hid each trip's first stop, so Port Authority looked 71% "carried": tunnel delay was being counted as "late leaving". The app shows before and after side by side and answers with the after numbers only.</p></li>
+      <li><span class="k">Could mislead</span><h3>Five weeks, one season</h3><p>Includes Thanksgiving week. Weekend samples at the smaller hubs are thin; anything under 50 late trips is marked "too few".</p></li>
+    </ul>
+    <div class="callout">
+      <h3>What would prove the answer wrong</h3>
+      <p>If, timed at the gate, more than half of late weekday buses out of Port Authority in the evening rush were already late leaving, or the morning share cleared 50% at most hubs, "built up on the road" would be wrong. With the data through Dec 13 neither happens: 46% and 15–41%. The tests are written out in <a href="https://github.com/chinmayee41203/Capstone-NJ-transit-VAS/blob/main/TEST_PLAN.md" target="_blank" rel="noopener">TEST_PLAN.md</a>.</p>
+    </div>
+  </section>
+
+  <!-- NEXT -->
+  <section>
+    <div class="section-head">
+      <span class="label">What's next</span>
+      <h2>From a five-week study to a live tool</h2>
+    </div>
+    <div class="status">
+      <div>
+        <h3>Next steps</h3>
+        <ul>
+          <li><span class="tag done">done</span> Website live at <a href="https://nj-transit-vas-capstone.vercel.app/" target="_blank" rel="noopener">nj-transit-vas-capstone.vercel.app</a></li>
+          <li><span class="tag must">soon</span> Pull the exports from the collector's server automatically, with a nightly rebuild, so the site keeps itself current</li>
+          <li><span class="tag nice">later</span> A full season of data: winter weather, schedule changes</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Open questions</h3>
+        <ul>
+          <li>What explains the other half of the weekend gap at Port Authority?</li>
+          <li>Would the same pattern hold for trains at the same hubs?</li>
+          <li>A page for transit advocates: route report cards and cancellation trends</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>FA550 capstone · Visual Analytics System · Chinmayee Mayekar · Data: NJ Transit's public bus feed, recorded Nov 5 – Dec 13, 2026</p>
+  </footer>
+</main>
+
+<script>
+{
+  // carried share at the gate, Nov 20 - Dec 13: [hub, weekday %, weekday late trips, weekend %, weekend late trips]
+  const data = {
+    PM: [["Port Authority", 45.8, 8752, 66.1, 1192], ["Journal Square", 48.7, 702, 33.0, 185], ["Hoboken", 35.5, 583, 54.9, 193], ["Newark Penn", 38.1, 1508, 30.1, 326], ["Secaucus", 28.2, 252, 13.3, 30]],
+    AM: [["Port Authority", 17.3, 1847, 54.6, 339], ["Journal Square", 23.7, 672, 25.5, 94], ["Hoboken", 39.1, 494, 21.7, 69], ["Newark Penn", 15.1, 1211, 16.8, 173], ["Secaucus", 45.0, 40, 28.6, 14]]
+  };
+  const reset = [["Jersey City Heights, weekdays", 86.5], ["Jersey City Heights, weekends", 93.6], ["Port Authority, weekends", 54.2], ["Port Authority, weekdays", 39.1]];
+  let p = "PM", d = "wd";
+  const dumb = document.getElementById("dumb");
+  function show() {
+    document.querySelectorAll("[data-p]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p === p));
+    document.querySelectorAll("[data-d]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.d === d));
+    dumb.innerHTML = data[p].map(([h, wd, nwd, we, nwe]) => {
+      const v = d === "wd" ? wd : we, n = d === "wd" ? nwd : nwe, few = n < 50;
+      return `<div class="db"><div class="nm">${h}</div><div class="trk"><div class="half"></div>` +
+        `<div class="dot af${v < 50 ? " low" : ""}${few ? " few" : ""}" style="left:${v}%"></div></div>` +
+        `<div class="vals"><b>${few ? "too few" : Math.round(v) + "%"}</b><small>(${n.toLocaleString("en-US")} late)</small></div></div>`;
+    }).join("");
+  }
+  document.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { p = b.dataset.p; show(); }));
+  document.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => { d = b.dataset.d; show(); }));
+  show();
+  document.getElementById("reset").innerHTML = reset.map(([l, v]) =>
+    `<div class="br"><span>${l}</span><div class="bt"><i class="${l.startsWith("Jersey") ? "j" : "p"}" style="width:${v}%"></i></div><b>${Math.round(v)}%</b></div>`).join("");
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", () => {
+    navigator.clipboard.writeText(document.getElementById("cmds").textContent).then(() => { copy.textContent = "Copied"; setTimeout(() => (copy.textContent = "Copy"), 1500); }).catch(() => { copy.textContent = "Select and copy"; });
+  });
+}
+</script>
+</body>
+</html>
