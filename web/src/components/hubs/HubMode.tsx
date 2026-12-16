@@ -14,8 +14,8 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 // Hub mode: pick your hub, direction, days and time, and get two decisions — when to be at the stop
 // (leaving) and how much buffer to leave (arriving). Data: web/public/data/hub_mode.json (scripts/build_hub_mode.py).
 
-type Dir = 'leave' | 'arrive'
-type Days = 'weekday' | 'weekend'
+export type Dir = 'leave' | 'arrive'
+export type Days = 'weekday' | 'weekend'
 type Period = 'AM' | 'PM' | 'Other'
 type RouteRow = { route: string; name: string; days: Days; period: Period; n: number; p10: number; p50: number; p90: number; on_time: number; early: number }
 type HubModeData = {
@@ -36,7 +36,7 @@ const periodOf = (h: number): Period => (h >= 6 && h <= 8 ? 'AM' : h >= 16 && h 
 const periodName: Record<Period, string> = { AM: 'morning rush (6–9 AM)', PM: 'evening rush (4–7 PM)', Other: 'outside the rush hours' }
 const lateBy = (m: number) => { const v = Math.round(m); return v === 0 ? 'on time' : v < 0 ? `${-v} min early` : `${v} min late` }
 
-function useHubMode() {
+export function useHubMode() {
   const [data, setData] = useState<HubModeData | null>(null)
   const [error, setError] = useState<string | null>(null)
   useEffect(() => {
@@ -46,7 +46,7 @@ function useHubMode() {
 }
 
 // Statistics from a minute histogram: bin b holds delays in [lo + b, lo + b + 1) minutes.
-function stats(h: number[], lo: number) {
+export function stats(h: number[], lo: number) {
   const n = h.reduce((a, b) => a + b, 0)
   const q = (p: number) => {
     const target = p * n
@@ -67,7 +67,7 @@ function stats(h: number[], lo: number) {
     onTime: share(-1, 4), early: share(lo, -2), late10: share(10, lo + h.length - 1),
   }
 }
-const sumHours = (rows: number[][], hours: number[]) => rows[0].map((_, b) => hours.reduce((a, h) => a + (rows[h]?.[b] ?? 0), 0))
+export const sumHours = (rows: number[][], hours: number[]) => rows[0].map((_, b) => hours.reduce((a, h) => a + (rows[h]?.[b] ?? 0), 0))
 
 const hourConfig = {
   p50: { label: 'Typical (half of buses)', color: 'var(--accent)' },
@@ -91,12 +91,14 @@ function Decision({ icon, title, value, children }: { icon: React.ReactNode; tit
   )
 }
 
-export function HubMode() {
+export type HubPreset = { hub: string; dir: Dir; days: Days; hour: number }
+
+export function HubMode({ preset }: { preset?: HubPreset }) {
   const { data, error } = useHubMode()
-  const [hub, setHub] = useState('jsq')
-  const [dir, setDir] = useState<Dir>('leave')
-  const [days, setDays] = useState<Days>('weekday')
-  const [hour, setHour] = useState(17)
+  const [hub, setHub] = useState(preset?.hub ?? 'jsq')
+  const [dir, setDir] = useState<Dir>(preset?.dir ?? 'leave')
+  const [days, setDays] = useState<Days>(preset?.days ?? 'weekday')
+  const [hour, setHour] = useState(preset?.hour ?? 17)
   const [metric, setMetric] = useState<'p50' | 'p90'>('p50')
   const [allRoutes, setAllRoutes] = useState(false)
 

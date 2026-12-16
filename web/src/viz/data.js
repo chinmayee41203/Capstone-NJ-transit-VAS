@@ -60,7 +60,7 @@ export function quantileFromBins(b, q, off = 0) {
 }
 
 const SMALL = new Set(["at", "and", "of", "to", "the", "via", "on", "in", "for", "from"]);
-const KEEP_UPPER = new Set(["PABT", "PATH", "NJT", "GWB", "NJ", "NY", "NYC", "US", "II", "III", "HBLR", "NJPAC", "PNC", "MLK"]);
+const KEEP_UPPER = new Set(["PABT", "PATH", "NJT", "GWB", "NJ", "NY", "NYC", "US", "II", "III", "HBLR", "NJPAC", "PNC", "MLK", "JFK"]);
 // "FERRY ST AT CHAMBERS ST" -> "Ferry St at Chambers St"
 export function titleCase(str) {
   return String(str).replace(/[A-Za-z][A-Za-z'.]*/g, (w, i, full) => {

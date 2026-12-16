@@ -9,14 +9,16 @@ export type Story = { q: string; finding: string; steps: string[]; hash: string;
 type Props = {
   stories: Story[]
   onShow: (s: Story) => void
-  hubs: { key: string; label: string }[]
-  hub: string
-  onHubChange: (key: string) => void
+  hubs?: { key: string; label: string }[]
+  hub?: string
+  onHubChange?: (key: string) => void
+  pickLabel?: string
+  hint?: string
 }
 
 // "Start with a question": guided explorations whose numbers are computed live from the data,
 // either for all of NJ or for the buses at one hub.
-export function StoryCards({ stories, onShow, hubs, hub, onHubChange }: Props) {
+export function StoryCards({ stories, onShow, hubs, hub, onHubChange, pickLabel = 'Questions about', hint = 'Pick where you travel. Each question opens a view you can keep exploring.' }: Props) {
   const [open, setOpen] = useState(true)
   return (
     <section className="flex flex-col gap-3">
@@ -26,12 +28,12 @@ export function StoryCards({ stories, onShow, hubs, hub, onHubChange }: Props) {
           <Compass className="size-4" />
           <span className="font-semibold">Start with a question</span>
         </button>
-        {open && (
-          <ToggleGroup type="single" variant="outline" size="sm" value={hub} onValueChange={(v) => v && onHubChange(v)} aria-label="Questions about" className="flex-wrap">
+        {open && hubs && onHubChange && (
+          <ToggleGroup type="single" variant="outline" size="sm" value={hub} onValueChange={(v) => v && onHubChange(v)} aria-label={pickLabel} className="flex-wrap">
             {hubs.map((h) => <ToggleGroupItem key={h.key} value={h.key}>{h.label}</ToggleGroupItem>)}
           </ToggleGroup>
         )}
-        {open && <span className="hidden text-sm text-muted-foreground xl:inline">Pick where you travel. Each question opens a view you can keep exploring.</span>}
+        {open && <span className="hidden text-sm text-muted-foreground xl:inline">{hint}</span>}
       </div>
       {open && (
         <div className={`grid gap-3 ${stories.length > 3 ? 'md:grid-cols-2 xl:grid-cols-4' : 'lg:grid-cols-3'}`}>

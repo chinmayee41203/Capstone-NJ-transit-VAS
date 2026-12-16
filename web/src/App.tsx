@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
-import { Moon, Sun } from 'lucide-react'
-import { Link, NavLink, Navigate, Route, Routes } from 'react-router'
+import { Moon, Search, Sun } from 'lucide-react'
+import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router'
 import { NjtLogo } from '@/components/NjtLogo'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -11,12 +11,31 @@ import { isDark, setTheme } from '@/lib/theme'
 const AllRoutesPage = lazy(() => import('@/pages/AllRoutesPage'))
 const HubsPage = lazy(() => import('@/pages/HubsPage'))
 const PersonalPage = lazy(() => import('@/pages/PersonalPage'))
+const AskPage = lazy(() => import('@/pages/AskPage'))
 
 const PAGES = [
   { to: '/personal', label: 'Independent Analysis' },
   { to: '/routes', label: 'All routes' },
   { to: '/hubs', label: 'Hubs' },
+  { to: '/ask', label: 'Ask the data' },
 ]
+
+// Search box in the header: sends the question to the Ask page from anywhere.
+function AskBox() {
+  const [q, setQ] = useState('')
+  const navigate = useNavigate()
+  return (
+    <form
+      role="search"
+      className="hidden items-center gap-2 rounded-md border bg-background px-2 lg:flex"
+      onSubmit={(e) => { e.preventDefault(); if (q.trim()) { navigate(`/ask?q=${encodeURIComponent(q.trim())}`); setQ('') } }}
+    >
+      <Search className="size-4 text-muted-foreground" />
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask about NJ Transit buses…" aria-label="Ask a question about NJ Transit buses"
+        className="h-8 w-56 bg-transparent text-sm outline-none placeholder:text-muted-foreground xl:w-72" />
+    </form>
+  )
+}
 
 function ThemeToggle() {
   const [dark, setDark] = useState(isDark())
@@ -69,7 +88,8 @@ export default function App() {
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            <AskBox />
             <ThemeToggle />
           </div>
         </div>
@@ -82,6 +102,7 @@ export default function App() {
             <Route path="/personal" element={<PersonalPage />} />
             <Route path="/routes" element={<AllRoutesPage />} />
             <Route path="/hubs" element={<HubsPage />} />
+            <Route path="/ask" element={<AskPage />} />
             <Route path="*" element={<Navigate to="/routes" replace />} />
           </Routes>
         </Suspense>

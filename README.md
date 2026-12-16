@@ -24,9 +24,10 @@ The app reads only the summary files in `web/public/data/` (about 11 MB), so Nod
 
 | Page | What it answers |
 |---|---|
-| **Independent Analysis** | My own routes (87, 119, 126, 85, 88/88C, 2): peak times, crowding, delay by hour, today's timetable, lateness into hubs, what happens when a bus vanishes, and a fare calculator (NJ Transit fares effective July 1, 2026). |
+| **Independent Analysis** | My own routes (87, 119, 126, 85, 88/88C, 2): peak times, crowding, delay by hour, today's timetable, lateness into hubs, what happens when a bus vanishes, and a fare calculator (NJ Transit fares effective July 1, 2026). "Start with a question" answers four questions about these routes. |
 | **All routes** | Five linked views: map, route × hour heatmap, delay along a route, delay distribution, and cancellations. Every view filters the others, and the selection is saved in the link. "Start with a question" shows guided questions for all of NJ or for one hub. |
-| **Hubs** | **Plan my trip:** for each of five hubs, leaving or arriving, weekday or weekend, by hour: when to be at the stop, how much buffer to leave, delay by distance from the hub, and a route table. **Late from the terminal, or on the road?:** the carried share before and after NJ Transit's Nov 19 feed change, weekdays and weekends, week by week, with the answer. |
+| **Hubs** | **Plan my trip:** for each of five hubs, leaving or arriving, weekday or weekend, by hour: when to be at the stop, how much buffer to leave, delay by distance from the hub, and a route table. **Late from the terminal, or on the road?:** the carried share before and after NJ Transit's Nov 19 feed change, weekdays and weekends, week by week, with the answer. "Start with a question" answers four questions for the hub you pick; a link can open a chosen hub, direction, day and hour (`#/hubs?tab=plan&hub=jsq&dir=leave&hour=17`). |
+| **Ask the data** | Type a question in plain words (also from the search box in the header), e.g. "How late is the 119 in the evening rush?" or "How early should I be at Port Authority at 5 PM?". Fixed rules read the route, hub or stop, the days, the time and what's being asked, then work out the answer in the browser from the same data files: no AI model and no server. Each answer shows how the question was read, how the number was found, and a link to the view; broad questions ("what's the scenario on weekdays?") get an overview of the whole system; questions the data can't answer (weather, passenger counts, trains, live buses) get "I don't know" and how to find out; questions that aren't about buses get "that's out of my reach". |
 
 ## Rebuild the data
 
@@ -64,26 +65,24 @@ WALKTHROUGHS.md       four guided explorations with links into the app
 TEST_PLAN.md          the proposal's tests run on the final data, plus data and app checks
 ```
 
-## Pending
+## Status and future scope
 
-**Must-have**
-- Host the app on **Vercel** so anyone can open it from a link (`web/` builds to a static site; set the root directory to `web`).
-- Final demo rehearsal.
+**Done:** data through Dec 13 loaded, rebuilt and validated; hub results re-checked with weekdays and weekends reported separately ([TEST_PLAN.md](TEST_PLAN.md)); `WALKTHROUGHS.md` rewritten for the new app. Added Dec 15 (Hubs page; details in `analysis/hubs/hubs_log.md`): leaving the hub vs the end of the trip; why weekends differ at Port Authority (the bus's previous trip); Jersey City Heights as a no-terminal control. Added Dec 16: guided questions on the Hubs and Independent Analysis pages, and the Ask the data page, checked against a pool of 623 test questions (`web/ask-test/`).
 
-**Done since the check-in:** data through Dec 13 loaded, rebuilt and validated; hub results re-checked, with weekdays and weekends reported separately ([TEST_PLAN.md](TEST_PLAN.md)); `WALKTHROUGHS.md` rewritten for the new app.
+**Future scope**
+1. **Live data:** run the collector on an always-on cloud machine instead of a laptop, write each day to cloud storage, and rebuild the summaries nightly with a scheduled job, so the deployed site updates itself.
+2. **A live panel:** a small server function that relays the feed, to show buses running now next to the history.
+3. **Longer record:** keep collecting through winter, to separate seasonal patterns from these five weeks and to test weather effects (joining NOAA daily weather).
+4. **Ask the data with an AI model:** Claude would read the question, while the numbers still come from the same calculations. Left out for now because it needs a server, an API key and a spending cap on a public site.
+5. **A transit-advocate page:** the same data framed for people pushing for bus priority, for example the stretches where delay builds.
+6. **Shareable links everywhere:** save every Hubs page selection in the link as you click (today only links that open a view carry it).
 
-**Nice-to-have**
-- A transit-advocate page.
-- A first-stop vs end-of-trip comparison in the delay distribution view.
-- Data pulled straight from the collector, instead of downloading and rebuilding an export by hand each time.
-- Shareable links for the Hubs page selections.
-
-**Cut:** Jersey City Heights as a pass-through comparison. GPS fixed-point timing, replaced by the GPS check of arrival times. Once the Nov 19 feed change put the gate in the data, it was mostly unnecessary.
+**Cut:** GPS fixed-point timing, replaced by the GPS check of arrival times. Once the Nov 19 feed change put the gate in the data, it was mostly unnecessary.
 
 ## Limitations
 
 - About five weeks of data (Nov 5 – Dec 13), with Thanksgiving (Nov 26) on a holiday schedule. These are short-term patterns. Weekend samples at the New Jersey hubs are small.
-- The collector runs on my own laptop, so any outage leaves a gap. The only long one is Nov 30, 9 PM to midnight, between two exports.
+- The collector runs on a single laptop (a friend's, not a server), and I receive its exports, so any outage leaves a gap. The only long one is Nov 30, 9 PM to midnight, between two exports.
 - Times at a terminal gate are less precise than times at stops on the road.
 - Cancellations are only the ones NJ Transit announced in its alerts. Causes are shown only where NJ Transit gave one.
 - This is an independent student project, not an NJ Transit product.

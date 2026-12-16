@@ -113,3 +113,22 @@ Late trips in brackets. Port Authority evening, week by week: 51.3% (Nov 20–25
 - Port Authority's evening share fell from 50.4% at the check-in (Nov 20–30) to 48.2%. By the proposal's test (below 50% over the whole week) "carried in the evening" is wrong, narrowly.
 - By the check-in's weekday test (below 47.5%) Port Authority on weekdays is built up, like the other hubs.
 - Weekends at Port Authority are carried, in the evening (66%) and even in the morning (55%, against 17% on weekdays). The proposal flagged exactly this in week one and said to report weekdays and weekends separately if they kept disagreeing. They did, so the Hubs page now shows both.
+
+## Three follow-ups (Dec 15)
+
+**1. Why weekends differ at Port Authority** (`scripts/weekend_slack.py`, `analysis/hubs/weekend_slack.csv`). Each departure is paired with the trip the same bus ran just before it (same `block_id`, same service date). Idea under test: weekend buses have less slack, so a late inbound bus starts its next trip late.
+
+| Port Authority, Nov 20 – Dec 13 (Thanksgiving out) | PM weekday | PM weekend | AM weekday | AM weekend |
+|---|---|---|---|---|
+| Departures using a bus that just arrived on an inbound trip | 31% | 75% | 99% | 96% |
+| Scheduled layover (median) | 24 min | 23 min | 20 min | 21 min |
+| Inbound trip late by (median) | 16.9 min | 18.9 min | 3.9 min | 7.6 min |
+| Inbound arrived after the next trip was due out | 31% | 40% | 8% | 26% |
+| Carried share (turns only) | 44% | 65% | 16% | 50% |
+| Weekend share with the weekday slack mix | | 54% | | 23% |
+
+Reading: **partly supported.** Weekend layovers are not shorter; inbound buses are later and use the layover up more often. Standardising for slack closes about half of the evening gap and about four-fifths of the morning gap. On weekday evenings 42% of departures are a bus's first trip of the day, and those are still late at the gate 41% of the time when the trip ends late, so congestion getting into the terminal matters too. Limits: `block_id` comes from the live feed and is not checked against the published blocks; it covers about 70% of weekend and 31% of weekday evening departures as "turns".
+
+**2. First stop vs end of trip** (Hubs page, "Leaving the hub vs the end of the trip"). Delay at the gate and at the end of the trip for each hub, rush and day type, plus the 2×2 (left late or on time × ended late or on time) the carried share is computed from. Port Authority, weekday evening: 36% of 13,466 trips left more than 5 min late; 65% ended more than 5 min late.
+
+**3. Control: Jersey City Heights** (`JCH` box in `scripts/carried_by_window.py`; 119 stops, 11–12 routes). Buses passing through, at least 0.5 mi inside, with observed stops before and after. Of buses entering the Heights more than 5 min late, the share still more than 5 min late on leaving: **87% weekday / 94% weekend (evening), 92% / 84% (morning)**. At Port Authority, of buses arriving more than 5 min late, the share leaving late on their next trip: 39% / 54% (evening), 19% / 48% (morning). Terminals reset lateness; open road doesn't. Weekends at Port Authority reset less.

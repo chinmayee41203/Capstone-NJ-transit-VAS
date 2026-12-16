@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { Info } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, LabelList, ReferenceLine, XAxis, YAxis } from 'recharts'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -11,7 +12,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { HubMode } from '@/components/hubs/HubMode'
+import { HubMode, useHubMode, type HubPreset } from '@/components/hubs/HubMode'
+import { StoryCards, type Story } from '@/components/routes/StoryCards'
+import { buildHubQuestions, HUB_KEYS, scrollToTarget } from '@/lib/questions'
+import { GateVsEnd, HeightsControl, WeekendSlack, useSlackArrivedLate, type DistRow, type GridRow, type JchRow } from '@/components/hubs/HubExtras'
 
 type SummaryRow = {
   hub: string; period: 'AM' | 'PM'; late_all: number; carried_all: number; late_before: number; carried_before: number
@@ -19,7 +23,10 @@ type SummaryRow = {
   late_after_weekday: number; carried_after_weekday: number; late_after_weekend: number; carried_after_weekend: number
 }
 type WindowRow = { hub: string; period: 'AM' | 'PM'; time_window: string; late_trips: number; carried_pct: number; terminal_seen_pct: number; first_stop_median_mi: number }
-type HubsData = { built: string; data_from: string; data_to: string; hubs: string[]; summary: SummaryRow[]; windows: WindowRow[] }
+type HubsData = {
+  built: string; data_from: string; data_to: string; hubs: string[]; summary: SummaryRow[]; windows: WindowRow[]
+  dist_bins: string[]; dist: DistRow[]; grid: GridRow[]; jch: { box: number[]; rows: JchRow[] }
+}
 
 // First stop the feed showed before / after the Nov 19 change (observed in the data).
 const FIRST_STOPS: Record<string, [string, string]> = {
@@ -121,7 +128,7 @@ function ShortAnswer({ data, fmtD }: { data: HubsData; fmtD: (s: string) => stri
           {njPm.length > 0 && <li><b className="text-foreground">Evening rush, New Jersey hubs</b> (Journal Square, Hoboken, Newark Penn, Secaucus): <b className="text-foreground">built up too</b>, {range(njPm)}.{closest && <> {closest} comes closest to half.</>}</li>}
           {pabt && <li><b className="text-foreground">Evening rush, Port Authority: {Math.round(pabt.carried_after)}%</b> ({pabt.late_after.toLocaleString()} late trips). {pabtShare[0].toUpperCase() + pabtShare.slice(1)} of late buses are already late at the gate; the rest lose their time after leaving (helix, Lincoln Tunnel, New Jersey streets).
             {' '}It splits by day: <b className="text-foreground">weekdays {Math.round(pabt.carried_after_weekday)}%</b> ({reading(pabt.carried_after_weekday, pabt.late_after_weekday).label}), <b className="text-foreground">weekends {Math.round(pabt.carried_after_weekend)}%</b> ({reading(pabt.carried_after_weekend, pabt.late_after_weekend).label}).</li>}
-          {pabtAm && pabtAm.late_after_weekend >= MIN_TRIPS && <li><b className="text-foreground">Weekends are different at Port Authority:</b> even in the morning rush, {Math.round(pabtAm.carried_after_weekend)}% of late weekend buses were late leaving, against {Math.round(pabtAm.carried_after_weekday)}% on weekdays. One possible reason (not tested here): with fewer buses, a bus that arrives late from New Jersey has less slack before its next trip out.</li>}
+          {pabtAm && pabtAm.late_after_weekend >= MIN_TRIPS && <li><b className="text-foreground">Weekends are different at Port Authority:</b> even in the morning rush, {Math.round(pabtAm.carried_after_weekend)}% of late weekend buses were late leaving, against {Math.round(pabtAm.carried_after_weekday)}% on weekdays. Tested below: weekend layovers are not shorter, but inbound buses arrive later and use them up more often. That explains part of the gap, not all of it.</li>}
           {pabt && <li><b className="text-foreground">Why older numbers said "carried":</b> before Nov 19 lateness could only be checked across the Lincoln Tunnel, which made Port Authority evening look {Math.round(pabt.carried_before)}% carried. Tunnel delay was being counted as "late leaving".</li>}
         </ul>
         <p className="text-xs">
@@ -141,9 +148,33 @@ function useHubs() {
   return { data, error }
 }
 
+function useSlackData() {
+  const [slack, setSlack] = useState<any>(null)
+  useEffect(() => { fetch('./data/hub_slack.json').then((r) => (r.ok ? r.json() : null)).then(setSlack).catch(() => {}) }, [])
+  return slack
+}
+
 export default function HubsPage() {
   const { data, error } = useHubs()
+  const { data: hubMode } = useHubMode()
+  const slack = useSlackData()
+  const [params, setParams] = useSearchParams()
+  const tab = params.get('tab') === 'carried' ? 'carried' : 'plan'
+  const pHub = params.get('hub') ?? ''
+  const preset: HubPreset | undefined = HUB_KEYS[pHub] ? {
+    hub: pHub, dir: params.get('dir') === 'arrive' ? 'arrive' : 'leave',
+    days: params.get('days') === 'weekend' ? 'weekend' : 'weekday', hour: Number(params.get('hour') ?? 17),
+  } : undefined
+  const [qHub, setQHub] = useState(HUB_KEYS[pHub] ? pHub : 'pabt')
+  const questions = useMemo(() => (hubMode && data ? buildHubQuestions(hubMode, data, slack, qHub) : []), [hubMode, data, slack, qHub])
+  const qHubs = useMemo(() => Object.entries(HUB_KEYS).map(([key, label]) => ({ key, label })), [])
+  const setTab = (v: string) => { const p = new URLSearchParams(params); p.set('tab', v); setParams(p, { replace: true }) }
+  const showQuestion = (s: Story) => {
+    setParams(new URLSearchParams(s.hash))
+    scrollToTarget(s.target)
+  }
   const [period, setPeriod] = useState<'PM' | 'AM'>('PM')
+  const arrivedLate = useSlackArrivedLate(period)
   const rows = useMemo(() => (data ? data.hubs.map((h) => data.summary.find((s) => s.hub === h && s.period === period)!).filter(Boolean) : []), [data, period])
   const chartData = rows.map((r) => ({ hub: r.hub, before: r.carried_before, after: r.carried_after }))
 
@@ -156,12 +187,14 @@ export default function HubsPage() {
   const windowNames = [...new Set(windows.map((w) => w.time_window))].sort()
 
   return (
-    <Tabs defaultValue="plan" className="gap-5">
+    <Tabs value={tab} onValueChange={setTab} className="gap-5">
+      <StoryCards stories={questions} onShow={showQuestion} hubs={qHubs} hub={qHub} onHubChange={setQHub} pickLabel="Questions about hub"
+        hint="Pick a hub. Each answer is computed from the data, and “Show me” opens the view behind it." />
       <TabsList className="h-auto max-w-full flex-wrap">
         <TabsTrigger value="plan">Plan my trip</TabsTrigger>
         <TabsTrigger value="carried">Late from the terminal, or on the road?</TabsTrigger>
       </TabsList>
-      <TabsContent value="plan"><HubMode /></TabsContent>
+      <TabsContent value="plan" id="hub-plan" className="scroll-mt-20"><HubMode key={preset ? `${preset.hub}-${preset.dir}-${preset.days}-${preset.hour}` : 'default'} preset={preset} /></TabsContent>
       <TabsContent value="carried">
     <div className="flex flex-col gap-5">
       <div className="max-w-4xl">
@@ -271,6 +304,10 @@ export default function HubsPage() {
         </CardContent>
       </Card>
 
+      {data.dist && <div id="gate-vs-end" className="scroll-mt-20"><GateVsEnd key={pHub || 'pabt'} initialHub={HUB_KEYS[pHub]} hubs={data.hubs} bins={data.dist_bins} dist={data.dist} grid={data.grid} period={period} /></div>}
+      <div id="weekend-slack" className="scroll-mt-20"><WeekendSlack period={period} fmtD={fmtD} /></div>
+      {data.jch && <HeightsControl rows={data.jch.rows} pabtArrivedLate={arrivedLate} period={period} />}
+
       <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Card>
           <CardHeader>
@@ -311,6 +348,7 @@ export default function HubsPage() {
               <li><b className="text-foreground">Mornings are built up everywhere</b>, before and after: buses leave about on time and fall behind on the road.</li>
               <li><b className="text-foreground">Evenings at the New Jersey hubs are built up too</b> ({facts.range(facts.njPm)} after the change).{facts.closest && <> {facts.closest} is the closest to half.</>}</li>
               {facts.pabt && <li><b className="text-foreground">Port Authority evening is the only reading that changes</b>: {Math.round(facts.pabt.carried_before)}% measured across the tunnel, {Math.round(facts.pabt.carried_after)}% measured at the gate. It's still the highest of the five in the evening, by far less than it first seemed.</li>}
+              <li><b className="text-foreground">Terminals reset lateness; open road doesn't.</b> A bus that comes into Jersey City Heights late leaves it late almost every time. A bus that reaches Port Authority late usually leaves on time on its next trip.</li>
             </ul>
             <p className="font-medium text-foreground">Cautions</p>
             <ul className="list-disc space-y-2 pl-5">

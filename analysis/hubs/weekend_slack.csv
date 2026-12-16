@@ -1,0 +1,13 @@
+period,days,slack,turns,late_trips,carried_pct
+PM,weekday,5+ min left,2264,1270,11.9
+PM,weekend,5+ min left,684,312,24.0
+PM,weekday,no slack (inbound arrived after departure time),1214,1066,87.1
+PM,weekend,no slack (inbound arrived after departure time),542,501,95.0
+PM,weekday,under 5 min left,504,363,32.8
+PM,weekend,under 5 min left,143,88,37.5
+AM,weekday,5+ min left,2985,1497,4.7
+AM,weekend,5+ min left,491,178,8.4
+AM,weekday,no slack (inbound arrived after departure time),272,237,84.0
+AM,weekend,no slack (inbound arrived after departure time),190,158,95.6
+AM,weekday,under 5 min left,229,152,21.1
+AM,weekend,under 5 min left,46,32,50.0

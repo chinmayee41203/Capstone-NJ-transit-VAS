@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { AlertTriangle, BusFront, CalendarClock, Clock, Gauge, Ticket, Timer, Users, Wrench } from 'lucide-react'
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceArea, XAxis, YAxis } from 'recharts'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -11,6 +12,8 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
+import { StoryCards, type Story } from '@/components/routes/StoryCards'
+import { buildPersonalQuestions, scrollToTarget } from '@/lib/questions'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Route = any
@@ -53,9 +56,18 @@ function RushBands({ y0, y1 }: { y0?: number; y1?: number }) {
 
 export default function PersonalPage() {
   const { data, error } = useData()
-  const [key, setKey] = useState('119')
-  const [days, setDays] = useState<'weekday' | 'weekend'>('weekday')
-  const r: Route | undefined = useMemo(() => data?.routes.find((x) => x.key === key), [data, key])
+  const [params, setParams] = useSearchParams()
+  const key = params.get('route') ?? '119'
+  const days: 'weekday' | 'weekend' = params.get('days') === 'weekend' ? 'weekend' : 'weekday'
+  const setParam = (k: string, v: string) => { const p = new URLSearchParams(params); p.set(k, v); setParams(p, { replace: true }) }
+  const setKey = (v: string) => setParam('route', v)
+  const setDays = (v: string) => setParam('days', v)
+  const r: Route | undefined = useMemo(() => data?.routes.find((x) => x.key === key) ?? data?.routes.find((x) => x.key === '119'), [data, key])
+  const questions = useMemo(() => (data ? buildPersonalQuestions(data) : []), [data])
+  const showQuestion = (s: Story) => {
+    setParams(new URLSearchParams(s.hash))
+    scrollToTarget(s.target)
+  }
 
   if (error) return <Alert variant="destructive"><AlertTitle>Couldn't load your routes</AlertTitle><AlertDescription>{error}. Run scripts/build_personal.py.</AlertDescription></Alert>
   if (!data || !r) return <div className="flex flex-col gap-4"><Skeleton className="h-8 w-1/2" /><Skeleton className="h-28" /><div className="grid gap-4 lg:grid-cols-2"><Skeleton className="h-80" /><Skeleton className="h-80" /></div></div>
@@ -69,10 +81,12 @@ export default function PersonalPage() {
         </p>
       </div>
 
-      <Overview data={data} selected={key} onSelect={setKey} />
+      <StoryCards stories={questions} onShow={showQuestion} hint="Questions about the buses I ride. “Show me” opens the route and the card with the answer." />
+
+      <Overview data={data} selected={r.key} onSelect={setKey} />
 
       <div className="sticky top-[61px] z-30 -mx-4 flex flex-wrap items-center gap-3 border-b bg-background/95 px-4 py-3 backdrop-blur">
-        <ToggleGroup type="single" variant="outline" value={key} onValueChange={(v) => v && setKey(v)} aria-label="Route">
+        <ToggleGroup type="single" variant="outline" value={r.key} onValueChange={(v) => v && setKey(v)} aria-label="Route">
           {data.routes.map((x) => <ToggleGroupItem key={x.key} value={x.key} className="px-3 font-semibold">{x.key}</ToggleGroupItem>)}
         </ToggleGroup>
         <div className="min-w-0 text-sm"><b>{r.label}</b> <span className="text-muted-foreground">{r.name}{r.variant ? ' · the route 88 trips that run via Central Ave' : ''}</span></div>
@@ -218,7 +232,7 @@ function DelayCard({ r, days }: { r: Route; days: string }) {
   const rush = rows.filter((x: any) => (x.h >= 6 && x.h < 9) || (x.h >= 16 && x.h < 19))
   const worst = [...rush].sort((a: any, b: any) => b.median_delay_min - a.median_delay_min)[0]
   return (
-    <Card>
+    <Card id="delay-card" className="scroll-mt-32">
       <CardHeader>
         <CardTitle>Delay during the day</CardTitle>
         <CardDescription>
@@ -250,7 +264,7 @@ function CrowdCard({ r, days }: { r: Route; days: string }) {
   const rows = r.crowding.filter((x: any) => x.days === days)
   const top = [...rows].sort((a: any, b: any) => b.full_pct - a.full_pct).slice(0, 3)
   return (
-    <Card>
+    <Card id="crowd-card" className="scroll-mt-32">
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Users className="size-4" />When it's most crowded</CardTitle>
         <CardDescription>
@@ -330,7 +344,7 @@ function LateCard({ r }: { r: Route }) {
 function BreakdownCard({ r, span }: { r: Route; span: string }) {
   const v = r.vanished
   return (
-    <Card>
+    <Card id="breakdown-card" className="scroll-mt-32">
       <CardHeader>
         <CardTitle className="flex items-center gap-2"><Wrench className="size-4" />If a bus breaks down</CardTitle>
         <CardDescription>Buses that stopped reporting mid-route (5+ stops still ahead), and how long until the next bus of the same route reached the next stop.</CardDescription>
@@ -364,7 +378,7 @@ function HandlingCard({ r }: { r: Route }) {
     </div>
   )
   return (
-    <Card>
+    <Card id="handling-card" className="scroll-mt-32">
       <CardHeader>
         <CardTitle>How delays are handled</CardTitle>
         <CardDescription>What happens to a late bus, from following every trip in this period. Dispatcher actions themselves aren't recorded.</CardDescription>

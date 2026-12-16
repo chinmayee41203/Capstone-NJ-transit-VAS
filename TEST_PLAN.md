@@ -49,6 +49,9 @@ All passed. `npm run build` succeeds, and there were no console errors on any pa
 | Hubs → Plan my trip | Every hub × leaving/arriving × weekday/weekend has an hour to pick, and the charts and the route table update. |
 | Hubs → carried or built up | The answer, the before/after chart and the weekday/weekend columns match `carried_summary.csv`. |
 | Independent Analysis | Each of the six routes opens. The timetable uses Dec 6–12. The fare calculator gives route 119, zone 2 to 4: $5.45 one way. |
+| Hubs, Independent Analysis | Each "Start with a question" card's numbers match the view it opens; "Show me" opens the right tab, hub, direction, hour or route and scrolls to the card. Fixed during this check: the crowding question picked route 88 at 1 AM from a thin overnight sample, so it now looks at 6 AM–10 PM. |
+| Ask the data | 33 typed questions checked by hand, covering every kind of answer, plus a route that doesn't exist, a greeting, a stop by street name, and questions the data can't answer. Each was read correctly and its number matches the view its link opens. Fixed during this check: "Where does the 87 lose time?" was read as a hub question, and "Kennedy Blvd" didn't find stops named "JFK Blvd". |
+| Ask the data, test pool | 623 labelled questions in `web/ask-test/pool.json` (casual wording, typos, off-topic and can't-answer questions included), run with `web/ask-test/check.js`. First run 520 passed (83%); after adding the missing wordings, all 623 pass. |
 | Phone width | At 375 px wide, no page scrolls sideways; wide tables scroll inside their own box. Fixed during this check: the Hubs tab bar and the fare-zone list were a few pixels too wide. |
 
 ## Limitations to state with the results
@@ -57,3 +60,11 @@ All passed. `npm run build` succeeds, and there were no console errors on any pa
 - Weekend samples are small at the New Jersey hubs (14–326 late trips), so those weekend figures are indicative only.
 - Arrival times are the feed's last prediction before a stop drops out. They are not measured at the curb.
 - The 5-minute cut-off, the 50% line and the rush windows are my choices, named in the proposal.
+
+## 4. Follow-up tests (Dec 15)
+
+| Test | Would show it wrong | Result |
+|---|---|---|
+| Weekends at Port Authority are carried because buses have less slack | Weekend layovers no shorter AND standardising for slack leaves the weekday/weekend gap unchanged | **Partly supported.** Layovers are the same (23–24 min evening); inbound buses arrive later and use them up more often (40% vs 31%). Slack explains about half the evening gap (65% → 54% vs 44%) and most of the morning gap (50% → 23% vs 16%). |
+| Terminals reset lateness (control: Jersey City Heights, no terminal) | Buses entering the Heights late leave it on time about as often as late buses at Port Authority leave on their next trip | **Holds.** Late in, late out: Heights 87% / 94% (weekday / weekend evening) vs Port Authority 39% / 54%. |
+| First stop vs end of trip view agrees with the carried share | The 2×2 on the Hubs page gives a different share than the table | **Holds.** Port Authority weekday evening: 4,008 carried of 8,752 late finishers = 45.8%, same as the table. |

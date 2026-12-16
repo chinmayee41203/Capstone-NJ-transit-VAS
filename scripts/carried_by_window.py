@@ -86,6 +86,54 @@ summary["change_pts"] = (summary.carried_after - summary.carried_before).round(1
 summary.to_csv(os.path.join(OUTDIR, "carried_summary.csv"), index=False)
 print(summary.to_string(index=False))
 
+# ---- First stop vs end of trip (from Nov 20, at the gate): delay distributions and the 2x2 behind the share.
+BINS = [(-999, -1, "early"), (-1, 2, "−1 to 2"), (2, 5, "2–5"), (5, 10, "5–10"), (10, 15, "10–15"),
+        (15, 20, "15–20"), (20, 30, "20–30"), (30, 999, "30+")]
+bin_case = "CASE " + " ".join(f"WHEN m >= {lo} AND m < {hi} THEN {i}" for i, (lo, hi, _) in enumerate(BINS)) + " END"
+dist = con.sql(f"""
+WITH x AS (SELECT hub, period, weekend, 'gate' AS stop_at, first_delay_s / 60.0 AS m FROM trip WHERE service_date >= DATE '2026-11-20'
+           UNION ALL
+           SELECT hub, period, weekend, 'end', end_delay_s / 60.0 FROM trip WHERE service_date >= DATE '2026-11-20')
+SELECT hub, period, weekend, stop_at, {bin_case} AS bin, count(*) AS n FROM x GROUP BY ALL ORDER BY ALL""").df()
+grid = con.sql("""
+SELECT hub, period, weekend, first_delay_s > 300 AS late_gate, end_delay_s > 300 AS late_end, count(*) AS n
+FROM trip WHERE service_date >= DATE '2026-11-20' GROUP BY ALL ORDER BY ALL""").df()
+
+# ---- Control: Jersey City Heights, a busy stretch with no terminal (a bus can't be "reset" there).
+# Buses passing through: observed stops before entering the area and after leaving it, at least 0.5 mi inside.
+# Same rush hours (by scheduled time at the first stop inside) and the same window, from Nov 20.
+JCH = (40.737, 40.757, -74.058, -74.036)  # lat min/max, lon min/max: Kennedy Blvd to the Palisades, Hoboken Ave to Union City
+con.execute(f"""
+CREATE TEMP TABLE jch AS
+WITH a AS (
+  SELECT service_date, trip_id, route_id, stop_sequence AS seq, delay_est_s AS d, sched_ts, dist_mi,
+         stop_lat BETWEEN {JCH[0]} AND {JCH[1]} AND stop_lon BETWEEN {JCH[2]} AND {JCH[3]} AS inside
+  FROM arrivals WHERE service_date >= DATE '2026-11-20' AND delay_est_s IS NOT NULL),
+t AS (
+  SELECT service_date, trip_id, any_value(route_id) AS route_id,
+         min(seq) FILTER (WHERE inside) AS in_first, max(seq) FILTER (WHERE inside) AS in_last,
+         min(seq) AS all_first, max(seq) AS all_last,
+         arg_min(d, seq) FILTER (WHERE inside) AS enter_s, arg_max(d, seq) FILTER (WHERE inside) AS exit_s,
+         arg_max(d, seq) AS end_s,
+         arg_min(sched_ts, seq) FILTER (WHERE inside) AS enter_ts,
+         arg_max(dist_mi, seq) FILTER (WHERE inside) - arg_min(dist_mi, seq) FILTER (WHERE inside) AS inside_mi
+  FROM a GROUP BY 1, 2)
+SELECT *, CASE WHEN hour(timezone('America/New_York', enter_ts)) BETWEEN 6 AND 8 THEN 'AM'
+               WHEN hour(timezone('America/New_York', enter_ts)) BETWEEN 16 AND 18 THEN 'PM' END AS period,
+       dayofweek(service_date) IN (0, 6) AS weekend
+FROM t WHERE in_first IS NOT NULL AND all_first < in_first AND all_last > in_last AND inside_mi >= 0.5""")
+jch = con.sql("""
+SELECT period, weekend, count(*) AS trips, count(DISTINCT route_id) AS routes,
+       round(median(inside_mi), 2) AS median_inside_mi,
+       round(median(enter_s) / 60, 1) AS median_late_entering_min,
+       round(median(exit_s) / 60, 1) AS median_late_leaving_min,
+       count(*) FILTER (WHERE enter_s > 300) AS late_entering,
+       round(100 * avg((exit_s > 300)::int) FILTER (WHERE enter_s > 300), 1) AS still_late_leaving_pct,
+       count(*) FILTER (WHERE exit_s > 300) AS late_leaving,
+       round(100 * avg((enter_s > 300)::int) FILTER (WHERE exit_s > 300), 1) AS carried_in_pct
+FROM jch WHERE period IS NOT NULL GROUP BY ALL ORDER BY period DESC, weekend""").df()
+print("\nJersey City Heights (pass-through control):\n", jch.to_string(index=False))
+
 # ---- JSON for the web app's Hubs page
 import json  # noqa: E402
 
@@ -99,6 +147,10 @@ payload = {
     "hubs": list(HUBS),
     "summary": json.loads(summary.to_json(orient="records")),
     "windows": json.loads(detail.to_json(orient="records")),
+    "dist_bins": [b[2] for b in BINS],
+    "dist": json.loads(dist.to_json(orient="records")),
+    "grid": json.loads(grid.to_json(orient="records")),
+    "jch": {"box": JCH, "rows": json.loads(jch.to_json(orient="records"))},
 }
 with open(os.path.join(web, "hubs.json"), "w", encoding="utf-8") as f:
     json.dump(payload, f, separators=(",", ":"))

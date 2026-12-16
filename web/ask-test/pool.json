@@ -1,0 +1,7156 @@
+[
+ {
+  "q": "is bus 107 late a lot during the evening rush at the weekend",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "how often is the 1 late",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 39 usually on time at 17:00 on weekends",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how delayed does the 190 get around 8 am",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "is the 87 any good on sundays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "whats the typical delay for the 87 on saturday",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "190 bus delays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "158 bus delays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "166 bus delays on weekdays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "tell me about route 39",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "107 lateness",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "on time rate for the 88",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable is route 85",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "107 lateness at 5pm during the week",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "is the 158 reliable at 9 pm",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   21,
+   21
+  ]
+ },
+ {
+  "q": "whats the typical delay for the 126",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 107 reliable",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable is route 25",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable is route 70 after work",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "what's the 25 like",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how late is the 166 mon-fri",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "tell me about route 1 after work on sundays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "does the 10 run on time",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "158 lateness at lunch time",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   11,
+   13
+  ]
+ },
+ {
+  "q": "whats the typical delay for the 13 at 17:00",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "13"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "on time rate for the 10 between 4 and 7 pm on sundays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "tell me about route 119 on a monday",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "is bus 119 late a lot at 7 in the morning",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "is bus 107 late a lot",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "87 lateness",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does the 190 run on time during morning rush hour during the week",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "190"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how punctual is the 87 at night",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   20,
+   23
+  ]
+ },
+ {
+  "q": "is the 1 reliable mon-fri",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "whats the typical delay for the 62 at 7 in the morning",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "how punctual is the 126 on a monday",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "how late does the 166 usually run around 8 am on fridays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "tell me about route 25 at 5pm on workdays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "tell me about route 2 on weekdays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "how is the 39 bus in the morning",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how reliable is route 88 on workdays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "how often is the 158 late",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 80 reliable",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "on time rate for the 39",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how punctual is the 85 on weekdays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "average delay on the 119 at night",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   20,
+   23
+  ]
+ },
+ {
+  "q": "166 lateness",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how often is the 166 late around 8 am on sundays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "how punctual is the 107 in the morning",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how reliable is route 166 during the week",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "tell me about route 39",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable is route 107",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "10 lateness at 5pm",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "is bus 158 late a lot late at night",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "how late does the 62 usually run",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is bus 166 late a lot on weekdays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "how is the 1 bus on sundays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "how late is the 39 after work",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "average delay on the 107",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how often is the 87 late",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how delayed does the 80 get",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what's the scenario on saturday",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "general picture of bus delays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "general picture of bus delays at 6:30 pm",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   18,
+   18
+  ]
+ },
+ {
+  "q": "how's nj transit doing mon-fri",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "how punctual are buses in the am rush",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how are buses around 8 am",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "how are buses on a monday",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what's the scenario late at night",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "are nj transit buses reliable at 5pm",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "are buses late at the weekend",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "how punctual are buses late at night",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "is the bus system on time in the afternoon",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "are buses late",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "bus situation at 6:30 pm",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   18,
+   18
+  ]
+ },
+ {
+  "q": "what is the on time rate on fridays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "bus situation on sundays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "how's nj transit doing on a monday",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "give me an overview",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "summary of bus performance",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are nj transit buses reliable on saturday",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "how late do buses run on weekends",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "general picture of bus delays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable are nj transit buses",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how late do buses run during the week",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "summary of bus performance on sundays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "what's the scenario on workdays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "are nj transit buses reliable on fridays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what is the on time rate during morning rush hour",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "overall how late are buses after work",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "how's nj transit doing on sundays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "how are buses on a monday",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "general picture of bus delays",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "bus situation on saturday",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "how late do buses run at lunch time",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   11,
+   13
+  ]
+ },
+ {
+  "q": "how punctual are buses at the weekend",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "is the bus system on time at 5pm",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "bus situation on saturday",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "is the bus system on time",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "overall how late are buses",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable are nj transit buses at 5pm",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "delays around NYC in the morning",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "buses at Secaucus Junction on sundays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "is port authority bus terminal bad at night",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   20,
+   23
+  ]
+ },
+ {
+  "q": "what are delays like at Hoboken between 4 and 7 pm on weekdays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": 0,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "how late are buses at Hoboken at night",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   20,
+   23
+  ]
+ },
+ {
+  "q": "how late do buses get at Journal Square",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what are delays like at Newark Penn Station",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable are buses at JSQ at 6:30 pm",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   18,
+   18
+  ]
+ },
+ {
+  "q": "how late are buses at Hoboken at lunch time",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   11,
+   13
+  ]
+ },
+ {
+  "q": "midtown delays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable are buses at Hoboken terminal between 4 and 7 pm on fridays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": 0,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "delays around port authority bus terminal",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how is Secaucus after work on saturday",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": 1,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "how is the Port Authority at lunch time",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   11,
+   13
+  ]
+ },
+ {
+  "q": "how reliable are buses at journal sq on weekends",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "buses at journal sq in the morning on sundays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": 1,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "what are delays like at NYC",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "buses at Secaucus Junction",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is Hoboken bad",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "buses at Secaucus",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how late are buses at Secaucus during the evening rush on workdays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": 0,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "buses at NYC during the evening rush",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "how reliable are buses at Secaucus Junction late at night",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "what are delays like at Secaucus on fridays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "Hoboken terminal delays at night on fridays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": 0,
+  "hours": [
+   20,
+   23
+  ]
+ },
+ {
+  "q": "buses at Newark Penn after work",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "how reliable are buses at Secaucus",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is Hoboken bad at 9 pm on weekends",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": 1,
+  "hours": [
+   21,
+   21
+  ]
+ },
+ {
+  "q": "how late do buses get at JSQ on fridays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "Newark delays at 5pm",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how much extra time for arriving at Port Authority during the evening rush",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "planning a trip to Secaucus Junction at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "i need to get to journal sq by around 8 am, how much time should i allow",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "when should i be at the stop at port authority bus terminal at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "to be safe how early should i leave for Journal Square at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "i need to get to Hoboken terminal by during the evening rush, how much time should i allow",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "how early should i get to Newark Penn at 6:30 pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   18,
+   18
+  ]
+ },
+ {
+  "q": "planning a trip to Newark Penn Station in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "buffer for leaving JSQ at 9 pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   21,
+   21
+  ]
+ },
+ {
+  "q": "how much buffer should i leave for Hoboken at 9 pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   21,
+   21
+  ]
+ },
+ {
+  "q": "how early do i need to be at Hoboken to catch a bus in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how early should i get to JSQ at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how much buffer should i leave for Hoboken terminal in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how much buffer should i leave for Secaucus Junction at 9 pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": [
+   21,
+   21
+  ]
+ },
+ {
+  "q": "how early should i get to Hoboken at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how much extra time for arriving at PABT at 6:30 pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   18,
+   18
+  ]
+ },
+ {
+  "q": "buffer for leaving Hoboken at 9 pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   21,
+   21
+  ]
+ },
+ {
+  "q": "buffer for leaving Hoboken terminal at 5pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how much time should i give myself to reach Secaucus at 7 in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "buffer for leaving 42nd street during the evening rush",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "how much extra time for arriving at Journal Square during the evening rush",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "when should i be at the stop at Secaucus Junction at 6:30 pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": [
+   18,
+   18
+  ]
+ },
+ {
+  "q": "how early do i need to be at Newark Penn Station to catch a bus at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how much extra time for arriving at Hoboken in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "planning a trip to Hoboken in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "when should i be at the stop at Journal Square around 8 am",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "planning a trip to Secaucus Junction at 7 in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "planning a trip to Hoboken in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "i need to get to Secaucus by at 7 in the morning, how much time should i allow",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "how early do i need to be at JSQ to catch a bus around 8 am",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "how early do i need to be at journal sq to catch a bus at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how early should i get to JSQ in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how much time should i give myself to reach Newark Penn Station at 7 in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "how early do i need to be at Hoboken terminal to catch a bus at 5pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "to be safe how early should i leave for Hoboken at 9 pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   21,
+   21
+  ]
+ },
+ {
+  "q": "how much time should i give myself to reach Secaucus at 7 in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "i need to get to Hoboken terminal by in the morning, how much time should i allow",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "buffer for leaving Newark Penn at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how early should i get to journal sq in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "to be safe how early should i leave for Newark Penn during the evening rush",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "i take the 126 during morning rush hour, how early should i leave home",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how early should i catch the 25 late at night",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "how early should i catch the 1 in the afternoon",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "how much time to allow on the 62 around 8 am",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "when should i be at the stop for the 126 during the evening rush",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "i take the 62 in the afternoon, how early should i leave home",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "how early should i catch the 87 after work",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "when should i be at the stop for the 2 at 17:00",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how much buffer for the 1 at 5pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "how much time to allow on the 80 at night",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   20,
+   23
+  ]
+ },
+ {
+  "q": "i take the 2 in the afternoon, how early should i leave home",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "i take the 119 in the morning, how early should i leave home",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how much buffer for the 88 late at night",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "how much time to allow on the 107 in the afternoon",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "i take the 80 in the afternoon, how early should i leave home",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "when is the 85 worst",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 88 worst on fridays",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what time is the 13 most late during the week",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "13"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what hour is the 166 least reliable",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what time of day is the 107 best",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what hour is the 10 least reliable on a monday",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what time is the 80 most late on sundays",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "what hour is the 88 least reliable on sundays",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "when does the 2 run late mon-fri",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "at what time is the 70 most delayed on sundays",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "what time of day is the 70 best",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "at what time is the 87 most delayed during the week",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what hour is the 87 least reliable mon-fri",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what time of day is the 62 best on weekdays",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what time of day is the 158 best",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what time is the 107 most late",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when should i avoid the 158 at the weekend",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "when is the 25 worst",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when should i avoid the 10",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best time to take the 25 on weekends",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "what time is the 2 most late",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "worst time to ride the 1",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what time of day is the 39 best",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what time of day is the 88 best on fridays",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "when should i avoid the 39",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what hour is the 25 least reliable",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 70 worst",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what time of day is the 85 best on weekdays",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what time is the 25 most late",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when does the 87 run late on weekends",
+  "intent": "when",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "best time to leave Secaucus Junction",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best time to leave Hoboken",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best time to leave Hoboken terminal",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which hour is worst at Hoboken",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when are buses worst at Port Authority",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what time is busiest for delays at Newark Penn Station",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what time is busiest for delays at Hoboken terminal",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what time is busiest for delays at Journal Square",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best time to leave NYC",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when are buses worst at JSQ",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best time of day to ride on workdays",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "when are buses least reliable on workdays",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "what time of day are buses worst at the weekend",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "what time of day are buses worst during the week",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "best time of day to ride on sundays",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "when are buses least reliable on weekends",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "what is the worst time to take a bus on fridays",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "best time of day to ride on saturday",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "when are buses least reliable on weekends",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "when are buses least reliable on a monday",
+  "intent": "when",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "which stretch of the 39 is slowest",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where does the 25 get delayed at 17:00",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "which part of the 25 route is worst",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where on the 1 do delays build up at lunch time",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   11,
+   13
+  ]
+ },
+ {
+  "q": "where on the 166 do delays build up",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where is the 39 slowest in the afternoon",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "where does the 85 get delayed at night",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   20,
+   23
+  ]
+ },
+ {
+  "q": "which stretch of the 107 is slowest",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which part of the 85 route is worst",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where is the 1 slowest",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where does the 1 lose time",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where is the 85 slowest",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where on the 87 do delays build up during the evening rush",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "which part of the 39 route is worst",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where does the 166 get delayed",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where does the 2 lose time at 7 in the morning",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "where does the 39 lose time",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where does the 62 lose time at lunch time",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   11,
+   13
+  ]
+ },
+ {
+  "q": "which part of the 87 route is worst",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which section of the 107 slows down",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "107"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where on the 158 do delays build up during the evening rush",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "where is the 70 slowest around 8 am",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "where does the 10 get delayed",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where does the 126 get delayed",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which section of the 2 slows down",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "most delayed stops for the 88",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which stop on the 87 is most late",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "most delayed stops for the 166",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which stops are worst on the 13",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "13"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "worst stops on route 166",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "most delayed stops for the 10",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which stops are worst on the 39",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "worst stops on route 13",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "13"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which stops are worst on the 13",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "13"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "most delayed stops for the 126",
+  "intent": "where",
+  "alt": [
+   "worst"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which route has the most delays at 7 in the morning",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "worst routes at 6:30 pm",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   18,
+   18
+  ]
+ },
+ {
+  "q": "least reliable buses on saturday",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "which routes are always late mon-fri",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "which bus is the most reliable between 4 and 7 pm",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "most punctual routes on saturday",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "most unreliable bus routes on weekends",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "best bus routes on sundays",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "which route has the most delays on weekdays",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "least reliable buses mon-fri",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "which bus is the most reliable mon-fri",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "which buses should i avoid in the afternoon",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "which route has the most delays at night",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   20,
+   23
+  ]
+ },
+ {
+  "q": "worst routes on sundays",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "which bus is the most reliable at the weekend",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "which bus is the most reliable on weekends",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "worst routes on sundays",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "worst routes",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "most unreliable bus routes in the am rush",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "most punctual routes on fridays",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "best bus routes",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which buses should i avoid after work",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "which routes are always late during the week",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "which bus is the most reliable late at night",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "which route has the most delays mon-fri",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "which buses should i avoid late at night",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "which bus is the most reliable late at night",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "least reliable buses",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which routes are always late on saturday",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "which route has the most delays at 5pm",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "worst routes at Secaucus",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "worst routes at journal sq",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "worst routes at Hoboken",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "least reliable routes leaving Secaucus",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "worst routes at 42nd street",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best routes from PABT",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which buses at Newark Penn are most late",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "worst routes at JSQ",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which buses at Secaucus are most late",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which buses at Hoboken terminal are most late",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which buses at journal sq are most late",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best routes from Newark",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best routes from Hoboken terminal",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "worst routes at Hoboken",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "least reliable routes leaving Journal Square",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 2 one of the worst buses",
+  "intent": "worst",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how does the 10 rank",
+  "intent": "worst",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 2 the worst route",
+  "intent": "worst",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 80 the worst route",
+  "intent": "worst",
+  "alt": [],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 166 the best route",
+  "intent": "best",
+  "alt": [],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 190 the worst route",
+  "intent": "worst",
+  "alt": [],
+  "routes": [
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 2 the best route",
+  "intent": "best",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 166 one of the worst buses",
+  "intent": "worst",
+  "alt": [],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 10 one of the worst buses",
+  "intent": "worst",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 62 one of the worst buses",
+  "intent": "worst",
+  "alt": [],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is 107 better than 126 mon-fri",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "107",
+   "126"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "87 or 88 which is more on time",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "87",
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "compare 107 and 119 on a monday",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "107",
+   "119"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "should i take the 13 or the 190",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "13",
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 62 more reliable than the 70",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "62",
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "compare 87 and 119 on workdays",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "87",
+   "119"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "should i take the 88 or the 1",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "88",
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which is better 13 or 88 mon-fri",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "13",
+   "88"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "which is better 70 or 158 on sundays",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "70",
+   "158"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "62 vs 25 on saturday",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "62",
+   "25"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "2 or 10 which is more on time",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "2",
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is 87 better than 166",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "87",
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 80 more reliable than the 70 on weekdays",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "80",
+   "70"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "compare 87 and 190",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "87",
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "compare 85 and 158",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "85",
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 1 more reliable than the 119 on sundays",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "1",
+   "119"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "difference between route 80 and route 190",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "80",
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "158 or 80 which is more on time on weekdays",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "158",
+   "80"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "difference between route 70 and route 119",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "70",
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is 25 better than 126 on weekends",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "25",
+   "126"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "compare 2 and 85 on a monday",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "2",
+   "85"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "difference between route 87 and route 2",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "87",
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "80 or 2 which is more on time",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "80",
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "compare 39 and 126 on sundays",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "39",
+   "126"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "should i take the 39 or the 158 during the week",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "39",
+   "158"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "difference between route 107 and route 85",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "107",
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is 190 better than 70",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "190",
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "difference between route 119 and route 190",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "119",
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 85 more reliable than the 88",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "85",
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which is better 126 or 158 on weekends",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "126",
+   "158"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "weekday vs weekend for the 158",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are weekends worse than weekdays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are weekends worse than weekdays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses run later on the weekend than during the week",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "weekday vs weekend for the 10",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does the 39 run better on saturdays than weekdays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are weekends worse than weekdays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "weekday vs weekend for the 62",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does the 88 run better on saturdays than weekdays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 2 worse on weekends",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses better on weekends",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how do weekends compare to weekdays at Secaucus Junction",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses better on weekends",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 80 worse on weekends",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "weekend vs weekday delays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "weekday vs weekend for the 88",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are weekends worse than weekdays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are weekends worse than weekdays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "weekday vs weekend for the 70",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses run later on the weekend than during the week",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses run later on the weekend than during the week",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does the 70 run better on saturdays than weekdays",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "weekday vs weekend for the 70",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how do weekends compare to weekdays at the Port Authority",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 126 worse on weekends",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the delay from the terminal at PABT",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the delay from the terminal at Hoboken terminal",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses already late at the gate at Secaucus",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses fall behind on the road after Newark Penn",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses leave Newark late",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is it the terminal or traffic at Secaucus",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses already late at the gate at Hoboken terminal",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses leave Secaucus Junction late",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses fall behind on the road after Secaucus Junction",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where does lateness come from at JSQ",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses already late at the gate at Hoboken",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the delay from the terminal at JSQ",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses already late at the gate at Journal Square",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the delay from the terminal at Hoboken",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses leave journal sq late",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses already late at the gate at Hoboken terminal",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses leave JSQ late",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the delay from the terminal at journal sq",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses leave midtown late",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses leave the Port Authority late",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses late from the terminal or do they get late on the road",
+  "intent": "carried",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is lateness carried out of the terminals",
+  "intent": "carried",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do buses build up delay on the road",
+  "intent": "carried",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 119 full in the morning",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 126 busiest",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how packed is the 126",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 126 full in the morning",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 87 busiest",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "can i get a seat on the 87 at 8am",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how packed is the 119",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 85 most crowded",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how packed is the 87",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 85 busiest",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 119 crowded after work",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "can i get a seat on the 2 at 8am",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 85 most crowded",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "can i get a seat on the 119 at 8am",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 88 busiest",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 85 most crowded",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 2 full in the morning",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 85 busiest",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 88 crowded after work",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when is the 2 busiest",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which of my buses is most packed",
+  "intent": "crowd",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which bus is most crowded",
+  "intent": "crowd",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when are buses full",
+  "intent": "crowd",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long till the next bus if the 85 doesn't show",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long is the wait after a 2 breakdown",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long till the next bus if the 119 doesn't show",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what if the 2 breaks down",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what happens when the 85 disappears",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "if the 126 never comes how long do i wait",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what if the 2 breaks down",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long till the next bus if the 85 doesn't show",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long till the next bus if the 85 doesn't show",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what happens when the 126 disappears",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what happens when the 85 disappears",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long is the wait after a 87 breakdown",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long is the wait after a 85 breakdown",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long till the next bus if the 2 doesn't show",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "if the 2 never comes how long do i wait",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "if my bus never comes how long do i wait",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what happens if a bus breaks down",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long until the next bus if mine is a no show",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does the 87 recover from delays",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does a late 85 catch up",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "can the 87 make up time",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "if the 88 starts late does it stay late",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "if the 119 starts late does it stay late",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "can the 88 make up time",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does the 87 recover from delays",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "if the 88 starts late does it stay late",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does the 2 recover from delays",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does a late 88 catch up",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "can the 2 make up time",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "can the 88 make up time",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what zones does the 85 cover",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how much does the 85 cost",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how much does the 2 cost",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how much is a ride on the 85",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what zones does the 87 cover",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "ticket price for the 88",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "fare for the 2",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "ticket price for the 126",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "monthly pass for the 85",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "fare for the 87",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "monthly pass for the 87",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what zones does the 85 cover",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what zones does the 2 cover",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how much is a ride on the 126",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "fare for the 126",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "ticket price for the 119",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "monthly pass for the 2",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how much does the 88 cost",
+  "intent": "fare",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how many cancellations on the 10",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how often is the 158 cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how many cancellations on the 126",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how often is the 70 cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are trips on the 85 ever cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "cancellations on fridays",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "cancellations",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how often is the 70 cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how many cancellations on the 85",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "most cancelled buses",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "cancellations",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how often is the 70 cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how many cancellations on the 2",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how often is the 88 cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "why are buses cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are trips on the 126 ever cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "cancellations on a monday",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "how many cancellations on the 10",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which routes get cancelled most",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are trips on the 166 ever cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are trips on the 119 ever cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "which routes get cancelled most",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "most cancelled buses on a monday",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "are trips on the 1 ever cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how often is the 85 cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "why does the 25 run late",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "25"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "why is the 62 always late",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what causes delays on the 10",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what causes delays on the 158",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "158"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what causes delays on the 126",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what causes delays on the 190",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "why is the 88 always late",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what causes delays on the 70",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what causes delays on the 39",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "39"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what causes delays on the 126",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "why are buses late",
+  "intent": "why",
+  "alt": [
+   "summary"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what causes bus delays",
+  "intent": "why",
+  "alt": [
+   "summary"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "why is nj transit always late",
+  "intent": "why",
+  "alt": [
+   "summary"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does rain make buses late",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are buses worse in the snow",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does bad weather slow buses down",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how many people ride the 126",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what is the ridership on route 1",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how many passengers use port authority",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 119 late right now",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where is my bus now",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the 126 running today",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "live bus times for the 87",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the PATH train on time",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how reliable is nj transit rail",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "are trains late at secaucus",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is the light rail reliable",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "is it safe to ride the bus at night",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "driver names on the 119",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how many people on the 87 this morning",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "will the 119 be late tomorrow because of snow",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "help",
+  "intent": "help",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hi",
+  "intent": "help",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hello",
+  "intent": "help",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hey",
+  "intent": "help",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what can you do",
+  "intent": "help",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what can i ask",
+  "intent": "help",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "examples",
+  "intent": "help",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what do you know",
+  "intent": "help",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what is the capital of france",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "who won the world cup",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "tell me a joke",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what is 2 plus 2",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "recommend a good movie",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how do i cook pasta",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what is the meaning of life",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "write me a poem",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "whats the stock price of apple",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "who is the president",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "translate hello to spanish",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how tall is mount everest",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what is machine learning",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best pizza in new jersey",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how do i learn python",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what year is it",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "can you help with my homework",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what is love",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "play some music",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "who are you",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how to lose weight",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what is bitcoin",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "tell me about the moon",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how does a car engine work",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "write an email to my boss",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "CAN THE 88 MAKE UP TIME",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "Buses at secaucus??",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "buses at NYC during the evng rush",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "pabt",
+  "days": null,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "which route has the most delays at 7 in the mornin",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   7,
+   7
+  ]
+ },
+ {
+  "q": "quick q: what if the 2 breaks down",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where on the 166 do delays build up pls",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hey how much buffer should i leave for Hoboken terminal in the morning",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "cancellations pls",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "um what causes delays on the 190",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how delayed does the 80 get pls",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "WHICH ROUTES GET CANCELLED MOST",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hey are trips on the 85 ever cancelled",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "so buffer for leaving Hoboken terminal at 5pm",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "what causes delays on the 126 pls",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "where does the 62 lose time at lunch time pls",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   11,
+   13
+  ]
+ },
+ {
+  "q": "what causes bus delays pls",
+  "intent": "why",
+  "alt": [
+   "summary"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how early should i get to journal sq in the mornin",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "jsq",
+  "days": null,
+  "hours": [
+   6,
+   8
+  ]
+ },
+ {
+  "q": "how do i learn python pls",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "190 bus delays pls",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "to be safe how early should i leave for Hoboken at 9 pm pls",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": [
+   21,
+   21
+  ]
+ },
+ {
+  "q": "should i take the 13 or the 190 pls",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "13",
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "Cancellations on fridays??",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "so why are buses late",
+  "intent": "why",
+  "alt": [
+   "summary"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "least relaible routes leaving Secaucus",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "pls how many cancellations on the 126",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "do busses fall behind on the road after Newark Penn",
+  "intent": "carried",
+  "alt": [
+   "why",
+   "summary"
+  ],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "WHAT HAPPENS WHEN THE 85 DISAPPEARS",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "how long till the next bus if the 119 doesn't show pls",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "pls give me an overview",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "i take the 80 in the afternoon, how early should i leave home pls",
+  "intent": "buffer",
+  "alt": [],
+  "routes": [
+   "80"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": [
+   12,
+   15
+  ]
+ },
+ {
+  "q": "WEEKEND VS WEEKDAY DELAYS",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "so 87 lateness",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "87"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hey tell me about route 1 after work on sundays",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "1"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": [
+   16,
+   18
+  ]
+ },
+ {
+  "q": "How often is the 166 late around 8 am on sundays??",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "166"
+  ],
+  "hub": null,
+  "days": 1,
+  "hours": [
+   8,
+   8
+  ]
+ },
+ {
+  "q": "compare 87 and 190 pls",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "87",
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "um bus situation on saturday",
+  "intent": "summary",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 1,
+  "hours": null
+ },
+ {
+  "q": "Is the path train on time??",
+  "intent": "cant",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "most cancelled busses on a monday",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "How punctual is the 126 on a monday??",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "126"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "WHICH HOUR IS WORST AT HOBOKEN",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "hob",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "when are busses full",
+  "intent": "crowd",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "Newark delays at 5pm??",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [],
+  "hub": "npk",
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "difference between route 87 and route 2 pls",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "87",
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "so do buses run later on the weekend than during the week",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "SHOULD I TAKE THE 39 OR THE 158 DURING THE WEEK",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "39",
+   "158"
+  ],
+  "hub": null,
+  "days": 0,
+  "hours": null
+ },
+ {
+  "q": "How often is the 70 cancelled??",
+  "intent": "cancel",
+  "alt": [],
+  "routes": [
+   "70"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "what is the capital of france pls",
+  "intent": "unknown",
+  "alt": [
+   "help"
+  ],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "BEST TIME TO LEAVE SECAUCUS JUNCTION",
+  "intent": "when",
+  "alt": [
+   "buffer"
+  ],
+  "routes": [],
+  "hub": "sec",
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "best bus routes pls",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "does a late 85 catch up pls",
+  "intent": "handling",
+  "alt": [],
+  "routes": [
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "difference between route 107 and route 85 pls",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "107",
+   "85"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hey what if the 2 breaks down",
+  "intent": "breakdown",
+  "alt": [],
+  "routes": [
+   "2"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hey where does the 10 get delayed",
+  "intent": "where",
+  "alt": [],
+  "routes": [
+   "10"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "um how late does the 62 usually run",
+  "intent": "summary",
+  "alt": [
+   "when"
+  ],
+  "routes": [
+   "62"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "pls which bus is the most reliable late at night",
+  "intent": "best",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   0,
+   4
+  ]
+ },
+ {
+  "q": "which route has the most delays at 5pm pls",
+  "intent": "worst",
+  "alt": [],
+  "routes": [],
+  "hub": null,
+  "days": null,
+  "hours": [
+   17,
+   17
+  ]
+ },
+ {
+  "q": "Does the 88 run better on saturdays than weekdays??",
+  "intent": "weekend",
+  "alt": [],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "why is the 88 always late pls",
+  "intent": "why",
+  "alt": [
+   "where"
+  ],
+  "routes": [
+   "88"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "hey is the 119 crowded after work",
+  "intent": "crowd",
+  "alt": [
+   "summary",
+   "when"
+  ],
+  "routes": [
+   "119"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ },
+ {
+  "q": "um difference between route 80 and route 190",
+  "intent": "compare",
+  "alt": [],
+  "routes": [
+   "80",
+   "190"
+  ],
+  "hub": null,
+  "days": null,
+  "hours": null
+ }
+]
